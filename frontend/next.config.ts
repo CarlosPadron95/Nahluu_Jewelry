@@ -1,4 +1,8 @@
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
+
+// next-intl: textos en español e inglés (ver src/i18n/request.ts)
+const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 // Cabeceras de seguridad que se envían con todas las páginas.
 // La política de contenido (CSP) completa se añadirá en la fase de seguridad,
@@ -28,9 +32,15 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
 
+  // Las fotos se piden ya a su tamaño justo a Cloudinary (ver src/lib/image-loader.ts)
+  images: {
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+  },
+
   async headers() {
     return [{ source: "/:path*", headers: cabecerasDeSeguridad }];
   },
 };
 
-export default nextConfig;
+export default withNextIntl(nextConfig);

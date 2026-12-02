@@ -1,0 +1,77 @@
+.footer {
+  background-color: var(--color-tinta);
+  color: var(--color-texto-pie);
+  padding: 34px var(--margen-lateral) 38px;
+  text-align: center;
+}
+
+.inner {
+  max-width: 900px;
+  margin: 0 auto;
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  line-height: 2.3;
+  text-transform: uppercase;
+}
+
+/* Una línea de enlaces separados por puntos: Envíos · Contacto · ... */
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0 0 4px;
+  padding: 0;
+  list-style: none;
+}
+
+.line li + li::before {
+  content: "·";
+  margin: 0 10px;
+  opacity: 0.5;
+}
+
+.line a,
+.language a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.line a:hover,
+.language a:hover {
+  color: var(--color-crema);
+}
+
+/* En el pie, los dos idiomas con el mismo color claro; el actual, algo más grueso */
+.language a {
+  text-decoration: none;
+}
+
+.language {
+  justify-content: center;
+  margin: 10px 0 4px;
+  line-height: 2.3;
+}
+
+.copyright {
+  margin: 6px 0 0;
+  color: var(--color-texto-pie-suave);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+}
+
+@media (min-width: 900px) {
+  .footer {
+    padding: 44px 20px 48px;
+  }
+
+  .inner {
+    font-size: 12px;
+  }
+
+  .copyright {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+  }
+}

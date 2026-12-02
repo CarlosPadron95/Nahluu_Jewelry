@@ -1,22 +1,10 @@
-import type { Metadata } from "next";
+// Plantilla raíz. No pinta nada: solo deja pasar el contenido.
+//
+// La plantilla de verdad (con <html lang="es|en">, cabecera y pie) está en
+// app/[locale]/layout.tsx, porque necesita saber el idioma de la página.
+// Esta existe solo para que funcione app/not-found.tsx.
+import type { ReactNode } from "react";
 
-import { cormorant, jost } from "@/fonts";
-
-import "./globals.css";
-
-// Datos que ven Google y las redes sociales (se ampliarán en la fase de SEO)
-export const metadata: Metadata = {
-  title: "Nahluu Jewelry · Tesoros del océano",
-  description:
-    "Joyas hechas a mano en Gran Canaria en plata 925 chapada en oro. Collares y pendientes con alma de océano.",
-};
-
-// Plantilla común a todas las páginas
-export default function RootLayout({ children }: LayoutProps<"/">) {
-  return (
-    // Por ahora en español; en la fase 3 el idioma dependerá de la ruta (/es o /en)
-    <html lang="es" className={`${cormorant.variable} ${jost.variable}`}>
-      <body>{children}</body>
-    </html>
-  );
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return children;
 }

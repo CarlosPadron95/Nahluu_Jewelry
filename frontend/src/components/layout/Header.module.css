@@ -1,0 +1,108 @@
+/* Cabecera: fija arriba al hacer scroll */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-crema);
+  border-bottom: 1px solid var(--color-linea);
+  padding: 0 var(--margen-lateral);
+}
+
+/* Tres columnas: izquierda | logo | derecha. El logo siempre queda en el centro exacto. */
+.topRow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  max-width: var(--ancho-cabecera);
+  height: 60px;
+  margin: 0 auto;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 18px;
+}
+
+/* «Buscar»: en móvil solo la lupa; en PC, lupa + texto */
+.search {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  height: 44px;
+  color: var(--color-tinta);
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+}
+
+.searchLabel {
+  /* Oculto a la vista en móvil, pero lo siguen leyendo los lectores de pantalla */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.logo {
+  font-family: var(--fuente-titulos);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0.45em;
+  /* El espaciado añade hueco tras la última letra: lo compensamos para centrarlo */
+  margin-right: -0.45em;
+  color: var(--color-tinta);
+  text-decoration: none;
+  line-height: 1;
+}
+
+/* El selector de idioma de la cabecera solo se ve en PC (en móvil está dentro del menú) */
+.language {
+  display: none;
+}
+
+/* --- PC --- */
+@media (min-width: 900px) {
+  .header {
+    padding: 20px 48px 16px;
+  }
+
+  .topRow {
+    height: auto;
+  }
+
+  .search {
+    min-width: 0;
+    height: auto;
+  }
+
+  .searchLabel {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+  }
+
+  .logo {
+    font-size: 30px;
+    letter-spacing: 0.5em;
+    margin-right: -0.5em;
+  }
+
+  .language {
+    display: flex;
+  }
+}

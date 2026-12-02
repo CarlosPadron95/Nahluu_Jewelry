@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "title": "Nahluu Jewelry · Tesoros del océano",
+    "description": "Joyas hechas a mano en Gran Canaria en plata 925 chapada en oro. Collares y pendientes con alma de océano."
+  },
+  "common": {
+    "skipToContent": "Saltar al contenido",
+    "home": "Nahluu Jewelry, ir a la portada"
+  },
+  "header": {
+    "search": "Buscar",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "menu": "Menú",
+    "cart": "{count, plural, =0 {Cesta} one {Cesta, # pieza} other {Cesta, # piezas}}"
+  },
+  "nav": {
+    "label": "Navegación principal",
+    "shop": "Tienda",
+    "collections": "Colecciones",
+    "ourStory": "Nuestra historia",
+    "care": "Cuidados",
+    "categories": "Categorías",
+    "discover": "Descubre",
+    "newArrivals": "Novedades",
+    "featured": "Destacadas",
+    "viewAll": "Ver todo",
+    "viewAllCollections": "Ver todas"
+  },
+  "language": {
+    "label": "Idioma",
+    "es": "Español",
+    "en": "English",
+    "switchTo": "Ver la tienda en {language}"
+  },
+  "footer": {
+    "label": "Pie de página",
+    "help": "Ayuda",
+    "legal": "Información legal",
+    "shipping": "Envíos",
+    "returns": "Cambios y devoluciones",
+    "faq": "Preguntas frecuentes",
+    "contact": "Contacto",
+    "legalNotice": "Aviso legal",
+    "privacy": "Privacidad",
+    "cookies": "Cookies",
+    "terms": "Términos",
+    "instagram": "Instagram",
+    "copyright": "© Nahluu Jewelry · Tesoros del océano"
+  },
+  "home": {
+    "eyebrow": "Tesoros del océano",
+    "tagline": "Joyas hechas a mano en Gran Canaria",
+    "comingSoon": "La tienda abre muy pronto"
+  },
+  "notFound": {
+    "title": "Esta página se la ha llevado la marea",
+    "text": "No encontramos lo que buscas. Puede que la dirección esté mal escrita o que la pieza ya no esté disponible.",
+    "back": "Volver a la portada"
+  }
+}

@@ -26,6 +26,16 @@ updates:
         patterns: ["*"]
         # Las versiones mayores (que pueden romper cosas) llegan por separado
         update-types: ["minor", "patch"]
+    ignore:
+      # Los tipos de Node siguen a la versión de Node que usamos (22 LTS)
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # TypeScript 7 y ESLint 10 todavía no los soportan todos los plugins
+      # (typescript-eslint, eslint-plugin-react...). Se actualizarán a mano.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
