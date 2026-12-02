@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "title": "Nahluu Jewelry · Ocean treasures",
+    "description": "Jewelry handmade in Gran Canaria in gold-plated 925 silver. Necklaces and earrings with an ocean soul."
+  },
+  "common": {
+    "skipToContent": "Skip to content",
+    "home": "Nahluu Jewelry, go to the home page"
+  },
+  "header": {
+    "search": "Search",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menu": "Menu",
+    "cart": "{count, plural, =0 {Bag} one {Bag, # piece} other {Bag, # pieces}}"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "shop": "Shop",
+    "collections": "Collections",
+    "ourStory": "Our story",
+    "care": "Jewelry care",
+    "categories": "Categories",
+    "discover": "Discover",
+    "newArrivals": "New arrivals",
+    "featured": "Featured",
+    "viewAll": "View all",
+    "viewAllCollections": "View all"
+  },
+  "language": {
+    "label": "Language",
+    "es": "Español",
+    "en": "English",
+    "switchTo": "View the shop in {language}"
+  },
+  "footer": {
+    "label": "Footer",
+    "help": "Help",
+    "legal": "Legal information",
+    "shipping": "Shipping",
+    "returns": "Exchanges and returns",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "legalNotice": "Legal notice",
+    "privacy": "Privacy",
+    "cookies": "Cookies",
+    "terms": "Terms",
+    "instagram": "Instagram",
+    "copyright": "© Nahluu Jewelry · Ocean treasures"
+  },
+  "home": {
+    "eyebrow": "Ocean treasures",
+    "tagline": "Jewelry handmade in Gran Canaria",
+    "comingSoon": "The shop opens very soon"
+  },
+  "notFound": {
+    "title": "This page was swept away by the tide",
+    "text": "We can't find what you're looking for. The address may be mistyped, or the piece may no longer be available.",
+    "back": "Back to the home page"
+  }
+}

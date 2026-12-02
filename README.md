@@ -2,7 +2,7 @@
 
 Tienda online de **Nahluu Jewelry**: joyas hechas a mano en Gran Canaria en plata 925 chapada en oro. Venta a todo el mundo, en español e inglés.
 
-> **Estado:** fase 2 de 8 (catálogo y panel de administración). La tienda todavía no está publicada.
+> **Estado:** fase 3 de 8 (web de la tienda). La tienda todavía no está publicada.
 
 ## Tecnologías
 
@@ -24,7 +24,12 @@ nahluu/
 │   ├── config/         # Configuración: settings por entorno, rutas
 │   └── requirements/   # Librerías de Python (base, dev, prod)
 ├── frontend/           # Web de la tienda (Next.js)
-│   └── src/            # Páginas, componentes, fuentes y estilos
+│   └── src/
+│       ├── app/[locale]/   # Páginas, en /es y /en
+│       ├── components/     # Cabecera, pie, menús, cesta...
+│       ├── i18n/           # Idiomas y direcciones traducidas (/es/tienda ↔ /en/shop)
+│       ├── messages/       # Textos de la web en español e inglés
+│       └── lib/            # Conexión con la API y utilidades
 ├── .github/            # CI (GitHub Actions) y Dependabot
 └── docker-compose.yml  # Base de datos PostgreSQL para programar en local
 ```
@@ -85,12 +90,14 @@ Entra con tu usuario, tu contraseña y ese código. Después, en **Otp_Totp → 
 
 ```powershell
 cd frontend
-npm install
+npm ci
 copy .env.example .env.local
 npm run dev
 ```
 
-- Web: <http://localhost:3000>
+- Web: <http://localhost:3000> (lleva a `/es` o a `/en`)
+- `npm ci` instala exactamente las versiones de `package-lock.json`. Usa `npm install` solo para añadir librerías nuevas.
+- En `.env.local`, `NEXT_PUBLIC_INSTAGRAM_URL` es la dirección del Instagram de la tienda. Mientras esté vacía, el enlace no aparece.
 
 ### 4. Comprobaciones antes de cada commit (una sola vez)
 
@@ -109,6 +116,15 @@ Desde el panel de administración se gestionan las **categorías** (la tienda ab
 - El stock controla las etiquetas «Últimas unidades» (3 o menos) y «Agotado».
 - Las fotos se giran solas, se reducen a 2560 px, se guardan en WebP y **se les quitan los metadatos EXIF**, que pueden incluir la ubicación GPS de donde se hicieron.
 - Las fotos se guardan en **Cloudinary**, que las sirve desde su CDN, con una carpeta por entorno (`nahluu-local`, `nahluu`) para no mezclar pruebas y fotos reales. Producción no arranca sin Cloudinary, porque el disco de Render se borra en cada despliegue.
+
+## Web de la tienda
+
+- **Dos idiomas con direcciones traducidas.** Las rutas son `/es/...` y `/en/...`, con su versión en cada idioma: `/es/tienda` ↔ `/en/shop`. Quien entra en `/` va al idioma de su navegador. El selector **ES · EN** lleva a la misma página en el otro idioma.
+- **Sin cookies por defecto:** el idioma va en la dirección, no en una cookie.
+- **Textos** en `src/messages/es.json` y `en.json`. Un test comprueba que los dos tienen las mismas claves.
+- **Si la API falla, la web no se rompe:** los menús salen sin categorías ni fotos y se recuperan solos en unos minutos.
+- **Fotos de Cloudinary** pedidas a su tamaño justo y en el mejor formato para cada navegador (`src/lib/image-loader.ts`).
+- **Accesibilidad:** enlace «Saltar al contenido», menús que se usan con teclado (Escape, tabulador) y textos para lectores de pantalla.
 
 ## API del catálogo
 
@@ -149,6 +165,7 @@ La rama `main` está protegida: no admite `push` directo ni `force push`, y solo
 | Revisión de seguridad | `backend/` | `python manage.py check --deploy --settings=config.settings.prod` |
 | Estilo del frontend | `frontend/` | `npm run lint` y `npm run format` |
 | Tipos del frontend | `frontend/` | `npm run typecheck` |
+| Tests del frontend | `frontend/` | `npm test` |
 | Compilar el frontend | `frontend/` | `npm run build` |
 
 ## Seguridad
