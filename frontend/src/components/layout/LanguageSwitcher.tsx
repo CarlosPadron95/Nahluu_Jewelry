@@ -12,7 +12,7 @@ import styles from "./LanguageSwitcher.module.css";
 
 type Props = {
   className?: string;
-  // "short" = ES · EN (cabecera) | "long" = Español · English (menú móvil y pie)
+  // "short" = ES · EN (cabecera) | "long" = Español · English (menú del móvil)
   variant?: "short" | "long";
 };
 

@@ -9,9 +9,8 @@
   },
   "header": {
     "search": "Search",
-    "openMenu": "Open menu",
-    "closeMenu": "Close menu",
     "menu": "Menu",
+    "close": "Close",
     "cart": "{count, plural, =0 {Bag} one {Bag, # piece} other {Bag, # pieces}}"
   },
   "nav": {
@@ -20,8 +19,6 @@
     "collections": "Collections",
     "ourStory": "Our story",
     "care": "Jewelry care",
-    "categories": "Categories",
-    "discover": "Discover",
     "newArrivals": "New arrivals",
     "featured": "Featured",
     "viewAll": "View all",
@@ -45,7 +42,7 @@
     "privacy": "Privacy",
     "cookies": "Cookies",
     "terms": "Terms",
-    "instagram": "Instagram",
+    "instagram": "Nahluu Jewelry on Instagram",
     "copyright": "© Nahluu Jewelry · Ocean treasures"
   },
   "home": {

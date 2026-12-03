@@ -6,7 +6,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 
 import { apiGet } from "./api-client";
-import type { Category, Collection, Page, ProductCard } from "./types";
+import type { Category, Collection } from "./types";
 
 export async function getCategories(locale: string): Promise<Category[]> {
   "use cache";
@@ -20,19 +20,4 @@ export async function getCollections(locale: string): Promise<Collection[]> {
   cacheLife("minutes");
   cacheTag("catalog");
   return (await apiGet<Collection[]>("/catalog/collections/", locale)) ?? [];
-}
-
-/** La primera pieza de una categoría (para la foto del menú desplegable). */
-export async function getFirstProductOfCategory(
-  locale: string,
-  categorySlug: string,
-): Promise<ProductCard | null> {
-  "use cache";
-  cacheLife("minutes");
-  cacheTag("catalog");
-  const page = await apiGet<Page<ProductCard>>("/catalog/products/", locale, {
-    category: categorySlug,
-    page_size: 1,
-  });
-  return page?.results[0] ?? null;
 }

@@ -1,18 +1,24 @@
-// Pie de página: ayuda, información legal, Instagram e idioma.
+// Pie de página: enlaces de ayuda e información legal y, en la fila de abajo,
+//
+//   PC:    © Nahluu Jewelry · Tesoros del océano ...... NAHLUU ...... [Instagram]
+//   Móvil: NAHLUU / [Instagram] / © ... (uno debajo de otro, centrados)
+//
+// El idioma no está aquí: ya se cambia desde la cabecera (o desde el menú en el móvil).
 import { getTranslations } from "next-intl/server";
 
+import { InstagramIcon } from "@/components/icons";
 import { siteConfig } from "@/config/site";
 import { Link } from "@/i18n/navigation";
 
 import styles from "./Footer.module.css";
-import LanguageSwitcher from "./LanguageSwitcher";
 
 export default async function Footer({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: "footer" });
+  const tCommon = await getTranslations({ locale, namespace: "common" });
 
   return (
     <footer className={styles.footer}>
-      <div className={styles.inner}>
+      <div className={styles.links}>
         <nav aria-label={t("help")}>
           <ul className={styles.line}>
             <li>
@@ -46,19 +52,27 @@ export default async function Footer({ locale }: { locale: string }) {
             </li>
           </ul>
         </nav>
+      </div>
 
-        {/* La tienda solo tiene Instagram (sin Facebook ni Pinterest) */}
-        {siteConfig.instagramUrl && (
-          <p className={styles.line}>
-            <a href={siteConfig.instagramUrl} target="_blank" rel="noopener noreferrer">
-              {t("instagram")}
-            </a>
-          </p>
-        )}
-
-        <LanguageSwitcher variant="long" className={styles.language} />
-
+      {/* Fila de abajo: copyright | logo | Instagram */}
+      <div className={styles.bottom}>
         <p className={styles.copyright}>{t("copyright")}</p>
+
+        <Link href="/" className={styles.logo} aria-label={tCommon("home")}>
+          NAHLUU
+        </Link>
+
+        {/* La tienda solo tiene Instagram (sin Facebook ni Pinterest).
+            noopener noreferrer: la pestaña nueva no puede tocar nuestra web */}
+        <a
+          href={siteConfig.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.instagram}
+          aria-label={t("instagram")}
+        >
+          <InstagramIcon size={22} />
+        </a>
       </div>
     </footer>
   );

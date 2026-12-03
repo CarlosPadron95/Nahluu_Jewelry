@@ -17,7 +17,7 @@
   --color-arena: #e3cf9f; /* bandas de arena */
   --color-texto-pie: #cbbba3; /* texto del pie */
   --color-texto-pie-suave: #9d8d7b; /* copyright del pie */
-  --color-blanco: #ffffff; /* solo campos de formulario */
+  --color-blanco: #ffffff; /* cabecera, panel del menú y campos de formulario */
 
   /* --- Fuentes (las define src/fonts/index.ts) --- */
   --fuente-titulos: var(--font-cormorant), "Times New Roman", serif;
@@ -25,10 +25,25 @@
 
   /* --- Medidas --- */
   --ancho-contenido: 1100px;
-  --ancho-cabecera: 1200px;
   --margen-lateral: 18px;
 
-  /* Punto de corte móvil / PC: 900px (en los @media no se pueden usar variables) */
+  /* Cabecera (64 px de alto en móvil y en PC).
+     La usa también el panel del menú para quedar alineado con ella */
+  --alto-cabecera: 64px;
+  --margen-cabecera: 18px;
+
+  /*
+   * Puntos de corte (en los @media no se pueden usar variables):
+   *   600px → tablet (el idioma pasa del menú a la cabecera)
+   *   900px → PC
+   */
+}
+
+/* En PC la cabecera tiene más margen a los lados */
+@media (min-width: 900px) {
+  :root {
+    --margen-cabecera: 48px;
+  }
 }
 
 /* Reinicio básico */
@@ -42,6 +57,14 @@ html,
 body {
   margin: 0;
   padding: 0;
+}
+
+/* Deja siempre sitio a la barra de scroll: así la página no salta
+   hacia un lado cuando el menú abierto bloquea el scroll */
+html {
+  scrollbar-gutter: stable;
+  /* El hueco reservado también lleva el color crema */
+  background-color: var(--color-crema);
 }
 
 body {

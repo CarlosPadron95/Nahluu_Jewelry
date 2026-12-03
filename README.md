@@ -97,7 +97,6 @@ npm run dev
 
 - Web: <http://localhost:3000> (lleva a `/es` o a `/en`)
 - `npm ci` instala exactamente las versiones de `package-lock.json`. Usa `npm install` solo para añadir librerías nuevas.
-- En `.env.local`, `NEXT_PUBLIC_INSTAGRAM_URL` es la dirección del Instagram de la tienda. Mientras esté vacía, el enlace no aparece.
 
 ### 4. Comprobaciones antes de cada commit (una sola vez)
 
@@ -122,9 +121,10 @@ Desde el panel de administración se gestionan las **categorías** (la tienda ab
 - **Dos idiomas con direcciones traducidas.** Las rutas son `/es/...` y `/en/...`, con su versión en cada idioma: `/es/tienda` ↔ `/en/shop`. Quien entra en `/` va al idioma de su navegador. El selector **ES · EN** lleva a la misma página en el otro idioma.
 - **Sin cookies por defecto:** el idioma va en la dirección, no en una cookie.
 - **Textos** en `src/messages/es.json` y `en.json`. Un test comprueba que los dos tienen las mismas claves.
-- **Si la API falla, la web no se rompe:** los menús salen sin categorías ni fotos y se recuperan solos en unos minutos.
+- **Cabecera y menú al estilo de las grandes joyerías:** cabecera blanca con «☰ Menú», el logo en el centro y lupa, cesta e idioma a la derecha. El menú entra desde la izquierda, deja la página borrosa detrás y despliega Tienda y Colecciones con + / −.
+- **Si la API falla, la web no se rompe:** el menú sale sin categorías ni colecciones y se recupera solo en unos minutos.
 - **Fotos de Cloudinary** pedidas a su tamaño justo y en el mejor formato para cada navegador (`src/lib/image-loader.ts`).
-- **Accesibilidad:** enlace «Saltar al contenido», menús que se usan con teclado (Escape, tabulador) y textos para lectores de pantalla.
+- **Accesibilidad:** enlace «Saltar al contenido», menú que se usa con teclado (Escape, tabulador) y textos para lectores de pantalla. Con «reducir movimiento» activado en el sistema, el menú aparece sin animación.
 
 ## API del catálogo
 

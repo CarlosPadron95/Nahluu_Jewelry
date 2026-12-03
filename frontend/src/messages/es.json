@@ -9,9 +9,8 @@
   },
   "header": {
     "search": "Buscar",
-    "openMenu": "Abrir menú",
-    "closeMenu": "Cerrar menú",
     "menu": "Menú",
+    "close": "Cerrar",
     "cart": "{count, plural, =0 {Cesta} one {Cesta, # pieza} other {Cesta, # piezas}}"
   },
   "nav": {
@@ -20,8 +19,6 @@
     "collections": "Colecciones",
     "ourStory": "Nuestra historia",
     "care": "Cuidados",
-    "categories": "Categorías",
-    "discover": "Descubre",
     "newArrivals": "Novedades",
     "featured": "Destacadas",
     "viewAll": "Ver todo",
@@ -45,7 +42,7 @@
     "privacy": "Privacidad",
     "cookies": "Cookies",
     "terms": "Términos",
-    "instagram": "Instagram",
+    "instagram": "Nahluu Jewelry en Instagram",
     "copyright": "© Nahluu Jewelry · Tesoros del océano"
   },
   "home": {
