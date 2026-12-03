@@ -42,9 +42,9 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   };
 }
 
-// Color de la barra del navegador en el móvil
+// Color de la barra del navegador en el móvil (blanco, como la cabecera)
 export const viewport: Viewport = {
-  themeColor: "#f7efe3",
+  themeColor: "#ffffff",
 };
 
 export default async function LocaleLayout({ children, params }: LayoutProps<"/[locale]">) {

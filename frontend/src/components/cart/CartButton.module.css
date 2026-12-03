@@ -3,17 +3,16 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  /* Zona de toque cómoda en móvil (mínimo 44 px) */
-  width: 44px;
+  /* Zona de toque cómoda en móvil (40 × 44 px) */
+  width: 40px;
   height: 44px;
-  margin-right: -11px;
   color: var(--color-tinta);
 }
 
 .badge {
   position: absolute;
   top: 6px;
-  right: 4px;
+  right: 2px;
   min-width: 16px;
   height: 16px;
   padding: 0 4px;

@@ -1,27 +1,22 @@
-// Cabecera de la tienda (PC y móvil).
+// Cabecera de la tienda, blanca y fija arriba (inspirada en Bulgari).
 //
-// PC:    Buscar ............ NAHLUU ............ ES · EN  👜
-//                Tienda ▾ · Colecciones ▾ · Nuestra historia · Cuidados
-// Móvil: ☰ 🔍 ............... NAHLUU ...................... 👜
+// PC y tablet: ☰ Menú ............ NAHLUU ............ 🔍  👜  ES · EN
+// Móvil:       ☰ Menú ........... NAHLUU ............... 🔍  👜
+//              (en el móvil el idioma está dentro del menú)
 //
 // Es un componente de servidor: pide a la API las categorías y colecciones
-// para los menús y se las pasa a las partes interactivas (menús).
+// y se las pasa al menú, que es la parte interactiva.
 import { getTranslations } from "next-intl/server";
 
 import CartButton from "@/components/cart/CartButton";
 import { SearchIcon } from "@/components/icons";
-import { siteConfig } from "@/config/site";
 import { Link } from "@/i18n/navigation";
-import { getCategories, getCollections, getFirstProductOfCategory } from "@/lib/catalog";
+import { getCategories, getCollections } from "@/lib/catalog";
 
-import DesktopNav from "./DesktopNav";
 import styles from "./Header.module.css";
 import LanguageSwitcher from "./LanguageSwitcher";
-import MobileMenu from "./MobileMenu";
-import type { NavCard, NavData } from "./nav-data";
-
-// Cuántas fotos caben en cada panel del menú
-const MAX_CARDS = 2;
+import MainMenu from "./MainMenu";
+import type { NavData } from "./nav-data";
 
 export default async function Header({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: "header" });
@@ -30,61 +25,39 @@ export default async function Header({ locale }: { locale: string }) {
 
   return (
     <header className={styles.header}>
-      <div className={styles.topRow}>
+      <div className={styles.row}>
         <div className={styles.left}>
-          <MobileMenu data={navData} instagramUrl={siteConfig.instagramUrl} />
-          <Link href="/buscar" className={styles.search}>
-            <SearchIcon size={15} />
-            <span className={styles.searchLabel}>{t("search")}</span>
-          </Link>
+          <MainMenu data={navData} />
         </div>
 
         <Link href="/" className={styles.logo} aria-label={tCommon("home")}>
           NAHLUU
         </Link>
 
+        {/* Orden: lupa, cesta e idioma */}
         <div className={styles.right}>
-          <LanguageSwitcher className={styles.language} />
+          <Link href="/buscar" className={styles.search}>
+            <SearchIcon />
+            {/* Solo se ve la lupa; el texto es para los lectores de pantalla */}
+            <span className="sr-only">{t("search")}</span>
+          </Link>
           <CartButton />
+          <LanguageSwitcher className={styles.language} />
         </div>
       </div>
-
-      <DesktopNav data={navData} />
     </header>
   );
 }
 
-/** Junta los datos de los menús. Si la API falla, los menús salen sin categorías ni fotos. */
+/** Junta los datos del menú. Si la API falla, el menú sale sin categorías ni colecciones. */
 async function getNavData(locale: string): Promise<NavData> {
   const [categories, collections] = await Promise.all([
     getCategories(locale),
     getCollections(locale),
   ]);
 
-  // Foto de cada categoría: la de su primera pieza
-  const firstProducts = await Promise.all(
-    categories
-      .slice(0, MAX_CARDS)
-      .map((category) => getFirstProductOfCategory(locale, category.slug)),
-  );
-  const categoryCards: NavCard[] = categories.slice(0, MAX_CARDS).flatMap((category, index) => {
-    const image = firstProducts[index]?.image;
-    return image ? [{ slug: category.slug, name: category.name, image }] : [];
-  });
-
-  // Foto de cada colección: su foto de portada
-  const collectionCards: NavCard[] = collections
-    .flatMap((collection) =>
-      collection.image
-        ? [{ slug: collection.slug, name: collection.name, image: collection.image }]
-        : [],
-    )
-    .slice(0, MAX_CARDS);
-
   return {
     categories: categories.map(({ slug, name }) => ({ slug, name })),
-    categoryCards,
     collections: collections.map(({ slug, name }) => ({ slug, name })),
-    collectionCards,
   };
 }

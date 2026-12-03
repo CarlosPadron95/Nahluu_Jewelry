@@ -22,7 +22,7 @@ describe("LanguageSwitcher", () => {
     expect(english).toHaveAttribute("hreflang", "en");
   });
 
-  it("versión larga para el menú del móvil y el pie", () => {
+  it("versión larga para el menú del móvil", () => {
     renderWithProviders(<LanguageSwitcher variant="long" />, { locale: "en" });
 
     expect(screen.getByText("English")).toHaveAttribute("aria-current", "true");
