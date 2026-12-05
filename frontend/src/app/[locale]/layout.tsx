@@ -4,6 +4,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
+import { CartProvider } from "@/components/cart/cart-context";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import { siteConfig } from "@/config/site";
@@ -66,12 +67,15 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     <html lang={locale} className={`${cormorant.variable} ${jost.variable}`}>
       <body>
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <a href="#contenido" className="skip-link">
-            {t("skipToContent")}
-          </a>
-          <Header locale={locale} />
-          <main id="contenido">{children}</main>
-          <Footer locale={locale} />
+          {/* La cesta (guardada en el navegador) está disponible en toda la tienda */}
+          <CartProvider>
+            <a href="#contenido" className="skip-link">
+              {t("skipToContent")}
+            </a>
+            <Header locale={locale} />
+            <main id="contenido">{children}</main>
+            <Footer locale={locale} />
+          </CartProvider>
         </NextIntlClientProvider>
       </body>
     </html>

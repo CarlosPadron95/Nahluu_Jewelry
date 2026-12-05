@@ -46,9 +46,33 @@
     "copyright": "© Nahluu Jewelry · Ocean treasures"
   },
   "home": {
-    "eyebrow": "Ocean treasures",
-    "tagline": "Jewelry handmade in Gran Canaria",
-    "comingSoon": "The shop opens very soon"
+    "heroEyebrow": "Treasures of the ocean",
+    "heroTitle": "Discover your treasure from the sea",
+    "heroCta": "Explore the collection",
+    "heroImageAlt": "Smiling woman by the sea wearing a shell necklace, a gold sun pendant and gold hoop earrings",
+    "collectionEyebrow": "Handmade · Gold-plated 925 silver",
+    "collectionTitle": "The collection",
+    "collectionEmpty": "New pieces coming soon.",
+    "viewShop": "View the whole shop",
+    "storyEyebrow": "Handmade in Gran Canaria",
+    "storyTitle": "Every piece arrives like a treasure",
+    "storyText": "Jewelry handmade between tides and surfboards. Rules: there are no rules, only adventure.",
+    "storyCta": "Our story",
+    "storyImageAlt": "Cotton pouch with a gold necklace and tiny seashells",
+    "storyCaption": "Every piece arrives wrapped in sand and salt",
+    "trustLabel": "Why shop with Nahluu",
+    "trustShipping": "Worldwide shipping",
+    "trustHandmade": "Handmade in Gran Canaria",
+    "trustExchange": "Easy 15-day exchanges"
+  },
+  "product": {
+    "addToCart": "Add to bag",
+    "addToCartNamed": "Add “{name}” to your bag",
+    "added": "Added",
+    "addedAnnouncement": "“{name}” has been added to your bag",
+    "soldOut": "Sold out",
+    "new": "New",
+    "lowStock": "Last few left"
   },
   "notFound": {
     "title": "This page was swept away by the tide",

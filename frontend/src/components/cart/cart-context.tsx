@@ -1,19 +1,55 @@
 "use client";
 
-// Datos de la cesta que necesitan otras partes de la web (por ahora, el numerito).
+// La cesta, disponible para cualquier parte de la web.
 //
-// En la fase 4 (la cesta) un "proveedor" rellenará este contexto con las
-// piezas reales. Mientras tanto, el valor por defecto es una cesta vacía.
-import { createContext, useContext } from "react";
+// CartProvider envuelve toda la tienda (ver app/[locale]/layout.tsx).
+// Los componentes usan:
+//   useCartCount() → el numerito de la bolsa
+//   useAddToCart() → la función para añadir una pieza
+//
+// Los datos se guardan en el navegador (ver lib/cart-store.ts).
+// En la fase 4 se añadirán la cesta lateral y la página de la cesta.
+import { createContext, useContext, useMemo, useSyncExternalStore, type ReactNode } from "react";
 
-type CartSummary = {
+import {
+  addToCart,
+  countItems,
+  getCartSnapshot,
+  getServerCartSnapshot,
+  subscribeToCart,
+  type CartItem,
+} from "@/lib/cart-store";
+
+export type CartValue = {
+  items: CartItem[];
   // Número total de piezas en la cesta
   count: number;
+  addItem: (slug: string) => void;
 };
 
-export const CartContext = createContext<CartSummary>({ count: 0 });
+// Valor por defecto: una cesta vacía que no hace nada (por ejemplo, en los tests)
+export const CartContext = createContext<CartValue>({
+  items: [],
+  count: 0,
+  addItem: () => {},
+});
+
+export function CartProvider({ children }: { children: ReactNode }) {
+  // En el servidor la cesta está vacía; en el navegador se lee de localStorage
+  const items = useSyncExternalStore(subscribeToCart, getCartSnapshot, getServerCartSnapshot);
+
+  // useMemo: el valor solo cambia cuando cambia la cesta
+  const value = useMemo(() => ({ items, count: countItems(items), addItem: addToCart }), [items]);
+
+  return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
+}
 
 /** Número de piezas que hay en la cesta. */
 export function useCartCount(): number {
   return useContext(CartContext).count;
+}
+
+/** Función para añadir una pieza a la cesta: addItem("collar-marea"). */
+export function useAddToCart(): (slug: string) => void {
+  return useContext(CartContext).addItem;
 }

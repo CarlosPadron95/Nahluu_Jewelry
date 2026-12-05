@@ -10,16 +10,20 @@ import es from "@/messages/es.json";
 type Options = {
   locale?: "es" | "en";
   cartCount?: number;
+  // Función que se llama al añadir a la cesta (en los tests, un vi.fn())
+  addItem?: (slug: string) => void;
 };
 
 /** Pinta un componente con los textos de la tienda y una cesta de prueba. */
 export function renderWithProviders(ui: ReactElement, options: Options = {}) {
-  const { locale = "es", cartCount = 0 } = options;
+  const { locale = "es", cartCount = 0, addItem = () => {} } = options;
   const messages = locale === "es" ? es : en;
 
   return render(
     <NextIntlClientProvider locale={locale} messages={messages}>
-      <CartContext.Provider value={{ count: cartCount }}>{ui}</CartContext.Provider>
+      <CartContext.Provider value={{ items: [], count: cartCount, addItem }}>
+        {ui}
+      </CartContext.Provider>
     </NextIntlClientProvider>,
   );
 }

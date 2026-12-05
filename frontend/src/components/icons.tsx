@@ -89,6 +89,27 @@ export function CloseIcon({ size = 20, className }: IconProps) {
   );
 }
 
+// Marca de «hecho» (por ejemplo, después de añadir una pieza a la cesta)
+export function CheckIcon({ size = 20, className }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.4}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
+      <polyline points="5 12.5 10 17.5 19 7" />
+    </svg>
+  );
+}
+
 // Símbolo + de los desplegables del menú. Con minus={true} se dibuja −
 export function PlusMinusIcon({
   size = 14,
