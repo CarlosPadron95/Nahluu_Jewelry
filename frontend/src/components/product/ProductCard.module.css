@@ -1,0 +1,191 @@
+/* Tarjeta de producto (ver ProductCard.tsx) */
+.card {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+/* --- Foto 3:4 --- */
+.media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  margin-bottom: 12px;
+  overflow: hidden;
+  /* Color de fondo mientras carga la foto (o si no tiene) */
+  background-color: var(--color-fondo-foto);
+}
+
+.imageLink {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.image,
+.hoverImage {
+  object-fit: cover;
+  transition:
+    opacity 0.4s ease,
+    transform 0.6s ease;
+}
+
+/* La 2.ª foto está encima, invisible hasta pasar el ratón */
+.hoverImage {
+  opacity: 0;
+}
+
+/* Solo en pantallas con ratón (en el móvil no existe «pasar por encima») */
+@media (hover: hover) {
+  .card:hover .image {
+    transform: scale(1.03);
+  }
+
+  .card:hover .hoverImage {
+    opacity: 1;
+  }
+}
+
+/* Pieza agotada: la foto algo más apagada */
+.card[data-sold-out="true"] .image {
+  opacity: 0.65;
+}
+
+/* --- Etiqueta (Nuevo, Últimas unidades, Agotado) --- */
+.label {
+  position: absolute;
+  top: 10px;
+  left: 8px;
+  /* En el móvil deja sitio al icono de bolsa de la derecha (si no cabe, baja de línea) */
+  max-width: calc(100% - 60px);
+  padding: 3px 6px;
+  background-color: var(--color-crema);
+  color: var(--color-tinta);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-align: left;
+  text-transform: uppercase;
+  /* La etiqueta no tapa el enlace de la foto */
+  pointer-events: none;
+}
+
+.label[data-label="soldOut"] {
+  background-color: var(--color-tinta);
+  color: var(--color-crema);
+}
+
+/* --- Icono de bolsa sobre la foto (móvil y tablet) --- */
+.iconButton {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  /* Zona de toque cómoda (40 px) con un círculo claro para que se vea sobre la foto */
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.85);
+  color: var(--color-tinta);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.iconButton[data-added="true"] {
+  background-color: var(--color-tinta);
+  color: var(--color-crema);
+}
+
+/* --- Nombre y precio --- */
+.name {
+  margin: 0 0 4px;
+  font-family: var(--fuente-titulos);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.name a {
+  text-decoration: none;
+}
+
+.name a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.price {
+  margin: 0;
+  color: var(--color-marron);
+  font-size: 13px;
+}
+
+/* --- Botón «Añadir al carrito» (PC) --- */
+.addButton {
+  display: none;
+}
+
+/* --- PC --- */
+@media (min-width: 900px) {
+  .name {
+    font-size: 20px;
+  }
+
+  .price {
+    margin-bottom: 16px;
+  }
+
+  /* En PC no hay icono sobre la foto: está el botón con texto */
+  .iconButton {
+    display: none;
+  }
+
+  /* Sin icono a la derecha, la etiqueta puede ser más ancha */
+  .label {
+    left: 10px;
+    max-width: calc(100% - 20px);
+    padding: 4px 8px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+
+  .addButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    /* margin-top: auto → los botones de una misma fila quedan a la misma altura */
+    margin-top: auto;
+    padding: 12px 6px;
+    border: 1px solid var(--color-tinta);
+    background-color: transparent;
+    color: var(--color-tinta);
+    font-family: var(--fuente-texto);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+
+  .addButton:hover:not(:disabled),
+  .addButton[data-added="true"] {
+    background-color: var(--color-tinta);
+    color: var(--color-crema);
+  }
+
+  .addButton:disabled {
+    border-color: var(--color-linea);
+    color: var(--color-marron);
+    cursor: not-allowed;
+  }
+}

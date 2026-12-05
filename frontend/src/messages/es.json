@@ -46,9 +46,33 @@
     "copyright": "© Nahluu Jewelry · Tesoros del océano"
   },
   "home": {
-    "eyebrow": "Tesoros del océano",
-    "tagline": "Joyas hechas a mano en Gran Canaria",
-    "comingSoon": "La tienda abre muy pronto"
+    "heroEyebrow": "Tesoros del océano",
+    "heroTitle": "Descubre tu tesoro del mar",
+    "heroCta": "Explora la colección",
+    "heroImageAlt": "Mujer sonriendo junto al mar con un collar de conchas, un colgante de sol dorado y aros dorados",
+    "collectionEyebrow": "Hechas a mano · Plata 925 chapada en oro",
+    "collectionTitle": "La colección",
+    "collectionEmpty": "Muy pronto, nuevas piezas.",
+    "viewShop": "Ver toda la tienda",
+    "storyEyebrow": "Hecha a mano en Gran Canaria",
+    "storyTitle": "Cada pieza llega como un tesoro",
+    "storyText": "Joyas hechas a mano entre mareas y tablas de surf. Reglas: no hay reglas, solo aventura.",
+    "storyCta": "Nuestra historia",
+    "storyImageAlt": "Bolsita de algodón con un collar dorado y conchas pequeñas",
+    "storyCaption": "Cada joya llega envuelta con arena y sal",
+    "trustLabel": "Ventajas de comprar en Nahluu",
+    "trustShipping": "Envíos a todo el mundo",
+    "trustHandmade": "Hecho a mano en Gran Canaria",
+    "trustExchange": "Cambio fácil 15 días"
+  },
+  "product": {
+    "addToCart": "Añadir al carrito",
+    "addToCartNamed": "Añadir «{name}» a la cesta",
+    "added": "Añadida",
+    "addedAnnouncement": "«{name}» se ha añadido a la cesta",
+    "soldOut": "Agotado",
+    "new": "Nuevo",
+    "lowStock": "Últimas unidades"
   },
   "notFound": {
     "title": "Esta página se la ha llevado la marea",

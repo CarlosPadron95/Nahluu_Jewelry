@@ -24,12 +24,13 @@ nahluu/
 │   ├── config/         # Configuración: settings por entorno, rutas
 │   └── requirements/   # Librerías de Python (base, dev, prod)
 ├── frontend/           # Web de la tienda (Next.js)
+│   ├── public/images/  # Fotos fijas de la web (portada)
 │   └── src/
 │       ├── app/[locale]/   # Páginas, en /es y /en
-│       ├── components/     # Cabecera, pie, menús, cesta...
+│       ├── components/     # Cabecera, pie, menú, portada, tarjetas, cesta...
 │       ├── i18n/           # Idiomas y direcciones traducidas (/es/tienda ↔ /en/shop)
 │       ├── messages/       # Textos de la web en español e inglés
-│       └── lib/            # Conexión con la API y utilidades
+│       └── lib/            # Conexión con la API, cesta, precios y utilidades
 ├── .github/            # CI (GitHub Actions) y Dependabot
 └── docker-compose.yml  # Base de datos PostgreSQL para programar en local
 ```
@@ -122,7 +123,10 @@ Desde el panel de administración se gestionan las **categorías** (la tienda ab
 - **Sin cookies por defecto:** el idioma va en la dirección, no en una cookie.
 - **Textos** en `src/messages/es.json` y `en.json`. Un test comprueba que los dos tienen las mismas claves.
 - **Cabecera y menú al estilo de las grandes joyerías:** cabecera blanca con «☰ Menú», el logo en el centro y lupa, cesta e idioma a la derecha. El menú entra desde la izquierda, deja la página borrosa detrás y despliega Tienda y Colecciones con + / −.
-- **Si la API falla, la web no se rompe:** el menú sale sin categorías ni colecciones y se recupera solo en unos minutos.
+- **Portada:** foto grande, «La colección» con las piezas que Andrea marca como destacadas en el panel (si no hay ninguna, las 6 más nuevas), banda de arena y fila de confianza. Las fotos de la portada están en `public/images/portada/`.
+- **Tarjetas de producto:** etiqueta «Nuevo», «Últimas unidades» o «Agotado»; en PC, segunda foto al pasar el ratón y botón «Añadir al carrito»; en móvil, icono de bolsa sobre la foto.
+- **Cesta guardada en el navegador** (`localStorage`): solo guarda qué piezas y cuántas, nunca precios. El numerito de la bolsa se actualiza al momento, también en otras pestañas.
+- **Si la API falla, la web no se rompe:** el menú sale sin categorías ni colecciones, la portada muestra un aviso en lugar de las piezas, y todo se recupera solo en unos minutos.
 - **Fotos de Cloudinary** pedidas a su tamaño justo y en el mejor formato para cada navegador (`src/lib/image-loader.ts`).
 - **Accesibilidad:** enlace «Saltar al contenido», menú que se usa con teclado (Escape, tabulador) y textos para lectores de pantalla. Con «reducir movimiento» activado en el sistema, el menú aparece sin animación.
 

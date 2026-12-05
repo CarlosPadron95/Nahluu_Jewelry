@@ -1,0 +1,118 @@
+/* Foto grande de la portada (ver Hero.tsx) */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  /* 620 px de alto en móvil, sin pasar del alto de la pantalla (menos la cabecera) */
+  height: min(620px, calc(100svh - var(--alto-cabecera)));
+  min-height: 440px;
+  padding: 0 20px 48px;
+  overflow: hidden;
+  /* Color mientras carga la foto */
+  background-color: var(--color-fondo-foto);
+  text-align: center;
+}
+
+.image {
+  object-fit: cover;
+  /* Se centra un poco por encima de la mitad (donde está la joya) */
+  object-position: center 30%;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(43, 36, 32, 0.05) 0%,
+    rgba(43, 36, 32, 0.2) 40%,
+    rgba(43, 36, 32, 0.75) 100%
+  );
+}
+
+.content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 900px;
+  color: var(--color-blanco);
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0 0 24px;
+  max-width: 320px;
+  font-family: var(--fuente-titulos);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+/* Botón blanco con texto oscuro */
+.button {
+  display: inline-block;
+  width: 100%;
+  max-width: 260px;
+  padding: 14px 20px;
+  background-color: var(--color-blanco);
+  color: var(--color-tinta);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 0.2s;
+}
+
+.button:hover {
+  background-color: var(--color-crema);
+}
+
+/* --- PC --- */
+@media (min-width: 900px) {
+  .hero {
+    height: min(700px, calc(100svh - var(--alto-cabecera)));
+    min-height: 520px;
+    padding-bottom: 90px;
+  }
+
+  .shade {
+    background: linear-gradient(
+      to bottom,
+      rgba(43, 36, 32, 0) 35%,
+      rgba(43, 36, 32, 0.45) 70%,
+      rgba(43, 36, 32, 0.78) 100%
+    );
+  }
+
+  .eyebrow {
+    margin-bottom: 18px;
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 0.45em;
+  }
+
+  .title {
+    max-width: none;
+    margin-bottom: 34px;
+    font-size: 84px;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+
+  .button {
+    width: auto;
+    max-width: none;
+    padding: 16px 42px;
+    font-size: 12px;
+  }
+}

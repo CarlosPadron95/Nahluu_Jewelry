@@ -1,0 +1,58 @@
+/* Fila de confianza (ver TrustRow.tsx) */
+.row {
+  border-top: 1px solid var(--color-linea);
+  border-bottom: 1px solid var(--color-linea);
+  padding: 22px 10px;
+}
+
+/* Tres columnas iguales también en el móvil (el texto se parte en dos líneas) */
+.list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  line-height: 1.45;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.bullet {
+  color: var(--color-dorado);
+  font-size: 8px;
+}
+
+/* --- PC: rombo y texto en la misma línea --- */
+@media (min-width: 900px) {
+  .row {
+    padding: 26px 20px;
+  }
+
+  .list {
+    gap: 20px;
+  }
+
+  .item {
+    flex-direction: row;
+    justify-content: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 300;
+  }
+
+  .bullet {
+    font-size: 9px;
+  }
+}
