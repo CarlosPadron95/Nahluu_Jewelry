@@ -1,0 +1,127 @@
+/* Cabecera de la tienda y de las colecciones (ver CatalogHeader.tsx) */
+
+/* Sin frase de presentación (por ejemplo, una colección sin descripción) */
+.withoutIntro {
+  padding-bottom: 28px;
+}
+
+@media (min-width: 900px) {
+  .withoutIntro {
+    padding-bottom: 44px;
+  }
+}
+
+/* --- Con foto (colecciones) --- */
+.banner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 300px;
+  padding: 0 20px;
+  overflow: hidden;
+  background-color: var(--color-fondo-foto);
+  text-align: center;
+}
+
+.bannerImage {
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+/* Sombra de arriba (casi nada) a abajo (oscura) para que el texto blanco se lea */
+.bannerShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(43, 36, 32, 0.15) 0%,
+    rgba(43, 36, 32, 0.35) 45%,
+    rgba(43, 36, 32, 0.75) 100%
+  );
+}
+
+.bannerText {
+  position: relative;
+  color: var(--color-blanco);
+}
+
+.bannerText .eyebrow {
+  color: var(--color-crema);
+}
+
+/* --- Sin foto (tienda y categorías) --- */
+.plain {
+  padding: 40px var(--margen-lateral) 0;
+  text-align: center;
+}
+
+/* --- Textos --- */
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--color-dorado);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.1;
+  /* Reparte las palabras en líneas parecidas (sin una palabra sola abajo) */
+  text-wrap: balance;
+}
+
+.intro {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 22px var(--margen-lateral) 26px;
+  font-size: 14px;
+  line-height: 1.7;
+  text-align: center;
+  text-wrap: pretty;
+}
+
+/* --- PC --- */
+@media (min-width: 900px) {
+  .banner {
+    justify-content: flex-end;
+    height: 420px;
+    padding-bottom: 50px;
+  }
+
+  .bannerShade {
+    background: linear-gradient(
+      to bottom,
+      rgba(43, 36, 32, 0.1) 0%,
+      rgba(43, 36, 32, 0.45) 60%,
+      rgba(43, 36, 32, 0.78) 100%
+    );
+  }
+
+  .plain {
+    padding-top: 64px;
+  }
+
+  .eyebrow {
+    margin-bottom: 8px;
+    font-size: 12px;
+    letter-spacing: 0.45em;
+  }
+
+  .title {
+    font-size: 64px;
+    line-height: 1.05;
+  }
+
+  .intro {
+    padding: 40px 20px 36px;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+}

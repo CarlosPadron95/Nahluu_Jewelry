@@ -10,10 +10,14 @@ import { hrefToString } from "./utils";
 type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
   href: Parameters<typeof hrefToString>[0];
   locale?: string;
+  // Opciones del Link de Next.js que un <a> normal no entiende: las quitamos
+  scroll?: boolean;
+  prefetch?: boolean | null;
   children?: ReactNode;
 };
 
-export function Link({ href, locale, children, ...rest }: LinkProps) {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars -- scroll y prefetch se quitan a propósito
+export function Link({ href, locale, scroll, prefetch, children, ...rest }: LinkProps) {
   const path = hrefToString(href);
   return (
     <a href={locale ? `/${locale}${path === "/" ? "" : path}` : path} {...rest}>

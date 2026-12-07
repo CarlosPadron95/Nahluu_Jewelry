@@ -6,6 +6,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 
 import { apiGet } from "./api-client";
+import { API_ORDERING, PRODUCTS_PER_PAGE, type SortOption } from "./catalog-params";
 import type { Category, Collection, Page, ProductCard } from "./types";
 
 export async function getCategories(locale: string): Promise<Category[]> {
@@ -45,4 +46,67 @@ export async function getHomeProducts(locale: string): Promise<ProductCard[]> {
     page_size: HOME_PRODUCTS_COUNT,
   });
   return newest?.results ?? [];
+}
+
+/** Qué piezas quiere ver el cliente en la tienda o en una colección. */
+export type ProductFilters = {
+  category?: string;
+  collection?: string;
+  featuredOnly?: boolean;
+  sort: SortOption;
+};
+
+/** Una tanda de 12 piezas (cada tanda se guarda en caché por separado). */
+async function getProductPage(
+  locale: string,
+  filters: ProductFilters,
+  page: number,
+): Promise<Page<ProductCard> | null> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("catalog");
+  return apiGet<Page<ProductCard>>("/catalog/products/", locale, {
+    category: filters.category,
+    collection: filters.collection,
+    featured: filters.featuredOnly ? "true" : undefined,
+    ordering: API_ORDERING[filters.sort],
+    page,
+    page_size: PRODUCTS_PER_PAGE,
+  });
+}
+
+export type CatalogProducts = {
+  products: ProductCard[];
+  // Cuántas piezas hay en total con estos filtros
+  total: number;
+};
+
+/**
+ * Las piezas de la tienda o de una colección.
+ *
+ * Con «Ver más piezas» la dirección lleva ?page=2, 3...: entonces traemos
+ * todas las tandas hasta esa (la 1, la 2 y la 3), para que se vean juntas.
+ * Devuelve null si la API no responde.
+ */
+export async function getCatalogProducts(
+  locale: string,
+  filters: ProductFilters,
+  pages: number,
+): Promise<CatalogProducts | null> {
+  const firstPage = await getProductPage(locale, filters, 1);
+  if (!firstPage) return null;
+
+  // Nunca pedimos tandas que no existen (la API respondería 404)
+  const lastPage = Math.max(1, Math.ceil(firstPage.count / PRODUCTS_PER_PAGE));
+  const pagesToShow = Math.min(pages, lastPage);
+
+  // Las demás tandas, todas a la vez (no una detrás de otra)
+  const otherPages = await Promise.all(
+    Array.from({ length: pagesToShow - 1 }, (_, index) =>
+      getProductPage(locale, filters, index + 2),
+    ),
+  );
+
+  const products = [firstPage, ...otherPages].flatMap((page) => page?.results ?? []);
+  return { products, total: firstPage.count };
 }

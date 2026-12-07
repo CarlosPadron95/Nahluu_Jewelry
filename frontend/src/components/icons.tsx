@@ -154,3 +154,48 @@ export function InstagramIcon({ size = 20, className }: IconProps) {
     </svg>
   );
 }
+
+// Flecha pequeña hacia abajo («Ordenar: Destacadas ⌄»). Con up, apunta hacia arriba.
+export function ChevronIcon({ size = 12, className, up = false }: IconProps & { up?: boolean }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 12 12"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.1}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+      style={{ transform: up ? "rotate(180deg)" : undefined, transition: "transform 0.2s" }}
+    >
+      <polyline points="2.5 4.5 6 8 9.5 4.5" />
+    </svg>
+  );
+}
+
+// Dos líneas con un círculo cada una (el icono típico de «Filtros»)
+export function FiltersIcon({ size = 16, className }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1}
+      strokeLinecap="round"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
+      <line x1="2" y1="6" x2="18" y2="6" />
+      <line x1="2" y1="14" x2="18" y2="14" />
+      <circle cx="7" cy="6" r="2" fill="var(--color-crema, #f7efe3)" />
+      <circle cx="13" cy="14" r="2" fill="var(--color-crema, #f7efe3)" />
+    </svg>
+  );
+}

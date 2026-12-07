@@ -1,0 +1,33 @@
+/* Página de todas las colecciones (ver page.tsx) */
+
+/* 1 columna en móvil, 2 en tablet y 3 en PC */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 44px 18px;
+  max-width: 1136px;
+  margin: 0 auto;
+  padding: 8px var(--margen-lateral) 64px;
+  list-style: none;
+}
+
+.empty {
+  margin: 0;
+  padding: 24px var(--margen-lateral) 64px;
+  color: var(--color-marron);
+  text-align: center;
+}
+
+@media (min-width: 600px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 56px 24px;
+    padding: 8px 18px 90px;
+  }
+}

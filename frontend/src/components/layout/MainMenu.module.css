@@ -81,6 +81,11 @@
 .panel[data-open="true"] {
   transform: translateX(0);
   visibility: visible;
+  /* Al abrir, visible al instante: si no, el foco no puede pasar a «Cerrar».
+     (Al cerrar sigue visible mientras sale despacio hacia la izquierda.) */
+  transition:
+    transform var(--duracion-menu) cubic-bezier(0.32, 0.72, 0, 1),
+    visibility 0s;
 }
 
 /* Fila de «✕ Cerrar»: misma altura que la cabecera */

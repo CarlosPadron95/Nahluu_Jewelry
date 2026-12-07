@@ -1,0 +1,202 @@
+/* Tienda, categorías y colecciones (ver CatalogView.tsx) */
+.catalog {
+  max-width: 1136px;
+  margin: 0 auto;
+  padding: 0 0 56px;
+}
+
+/* --- Barra de filtros de PC (en móvil está oculta) --- */
+.toolbar {
+  display: none;
+}
+
+.count,
+.mobileCount {
+  margin: 0;
+  color: var(--color-marron);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* En móvil, «24 piezas» va debajo de la barra «Ordenar por · Filtros» */
+.mobileCount {
+  padding: 14px var(--margen-lateral) 6px;
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.categoryLink {
+  display: inline-block;
+  padding: 10px 0 3px;
+  border-bottom: 1px solid transparent;
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.categoryLink:hover {
+  color: var(--color-dorado);
+}
+
+/* La categoría elegida: subrayada y un poco más gruesa */
+.categoryLink[aria-current="page"] {
+  border-bottom-color: var(--color-tinta);
+  font-weight: 400;
+}
+
+/* --- Rejilla: 2 columnas en móvil --- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px 14px;
+  margin: 0;
+  padding: 10px var(--margen-lateral) 0;
+  list-style: none;
+}
+
+/* Cada tarjeta ocupa todo el alto de su fila (botones alineados en PC) */
+.item {
+  display: flex;
+}
+
+.item > * {
+  flex: 1;
+}
+
+/* --- «Mostrando 12 de 24 piezas» y «Ver más piezas» --- */
+.more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 44px var(--margen-lateral) 0;
+}
+
+.showing {
+  margin: 0;
+  color: var(--color-marron);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.progress {
+  width: 180px;
+  height: 1px;
+  background-color: var(--color-linea);
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background-color: var(--color-tinta);
+}
+
+.moreButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 10px;
+  padding: 0 42px;
+  border: 1px solid var(--color-tinta);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.moreButton:hover {
+  background-color: var(--color-tinta);
+  color: var(--color-crema);
+}
+
+/* --- Mensajes: sin piezas o la API no responde --- */
+.message {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 48px var(--margen-lateral) 24px;
+  color: var(--color-marron);
+  text-align: center;
+}
+
+.message p {
+  margin: 0;
+}
+
+.messageLink {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--color-tinta);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+}
+
+/* --- Tablet: 3 columnas --- */
+@media (min-width: 600px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px 18px;
+  }
+
+  .moreButton {
+    width: auto;
+  }
+}
+
+/* --- PC: barra de filtros en una fila y 4 columnas --- */
+@media (min-width: 900px) {
+  .catalog {
+    padding: 0 18px 70px;
+  }
+
+  .toolbar {
+    display: grid;
+    /* Columna izquierda y derecha del mismo ancho: así las categorías quedan centradas */
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 36px;
+    padding: 6px 8px;
+    border-top: 1px solid var(--color-linea);
+    border-bottom: 1px solid var(--color-linea);
+  }
+
+  .toolbar > :last-child {
+    justify-self: end;
+  }
+
+  .mobileCount {
+    display: none;
+  }
+
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 36px 12px;
+    padding: 0;
+  }
+
+  .more {
+    padding-top: 60px;
+  }
+}
