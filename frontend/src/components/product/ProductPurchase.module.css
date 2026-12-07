@@ -1,0 +1,153 @@
+/* Cantidad, «Añadir al carrito» y barra fija del móvil (ver ProductPurchase.tsx) */
+.purchase {
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Cantidad --- */
+.quantityLabel {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 132px;
+  height: 44px;
+  margin-bottom: 20px;
+  border: 1px solid var(--color-linea);
+}
+
+.stepButton {
+  width: 44px;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-tinta);
+  font-family: var(--fuente-texto);
+  font-size: 18px;
+  font-weight: 300;
+  cursor: pointer;
+}
+
+.stepButton:disabled {
+  color: var(--color-linea);
+  cursor: not-allowed;
+}
+
+.stepValue {
+  font-size: 14px;
+}
+
+/* --- Botón grande --- */
+.addButton,
+.barButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 16px;
+  border: 1px solid var(--color-tinta);
+  background-color: var(--color-tinta);
+  color: var(--color-blanco);
+  font-family: var(--fuente-texto);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.addButton:hover:not(:disabled),
+.barButton:hover {
+  background-color: #423832;
+}
+
+.addButton:disabled {
+  border-color: var(--color-linea);
+  background-color: transparent;
+  color: var(--color-marron);
+  cursor: not-allowed;
+}
+
+/* --- Avisos de stock --- */
+.note,
+.soldOutNote {
+  margin: 12px 0 0;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.note {
+  color: var(--color-dorado);
+}
+
+.soldOutNote {
+  color: var(--color-marron);
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+
+/* --- Barra fija del móvil --- */
+.bar {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  /* Por encima de la página, por debajo de los menús y paneles */
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px var(--margen-lateral) calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-linea);
+  background-color: var(--color-blanco);
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+.bar[data-visible="true"] {
+  transform: translateY(0);
+}
+
+.barPrice {
+  flex-shrink: 0;
+  margin: 0;
+  font-size: 16px;
+}
+
+.barButton {
+  flex: 1;
+  min-height: 48px;
+  letter-spacing: 0.2em;
+}
+
+/* En el móvil, sitio al final de la página para que la barra no tape el pie */
+@media (max-width: 899px) {
+  :global(body):has(.bar) {
+    padding-bottom: 72px;
+  }
+}
+
+/* En PC no hay barra fija */
+@media (min-width: 900px) {
+  .bar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition: none;
+  }
+}

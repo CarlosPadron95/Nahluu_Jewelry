@@ -24,3 +24,19 @@ if (typeof window.matchMedia !== "function") {
       dispatchEvent: () => false,
     }) as MediaQueryList;
 }
+
+// jsdom tampoco tiene IntersectionObserver (la barra fija de la ficha lo usa para saber
+// si el botón «Añadir al carrito» se ve). En los tests, no avisa de nada.
+if (typeof window.IntersectionObserver !== "function") {
+  window.IntersectionObserver = class {
+    readonly root = null;
+    readonly rootMargin = "";
+    readonly thresholds = [];
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+    takeRecords() {
+      return [];
+    }
+  } as unknown as typeof IntersectionObserver;
+}

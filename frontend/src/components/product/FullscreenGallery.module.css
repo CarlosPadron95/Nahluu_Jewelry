@@ -1,0 +1,107 @@
+/* Fotos a pantalla completa (ver FullscreenGallery.tsx) */
+.fullscreen {
+  position: fixed;
+  inset: 0;
+  /* Por encima de la cabecera y de los paneles */
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-blanco);
+}
+
+.top {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--alto-cabecera);
+  padding: 0 8px 0 var(--margen-lateral);
+}
+
+.counter {
+  margin: 0;
+  color: var(--color-marron);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-tinta);
+  cursor: pointer;
+}
+
+/* Fila de fotos: una por «parada»; en el móvil se puede pellizcar para ampliar */
+.track {
+  display: flex;
+  flex: 1;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  touch-action: pan-x pinch-zoom;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  position: relative;
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+}
+
+.frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* La foto entera, sin recortar */
+.image {
+  object-fit: contain;
+}
+
+/* Flechas a los lados, centradas en alto */
+.previous,
+.next {
+  position: absolute;
+  top: 50%;
+  background-color: rgba(255, 255, 255, 0.85);
+  transform: translateY(-50%);
+}
+
+.previous {
+  left: 8px;
+}
+
+.next {
+  right: 8px;
+}
+
+@media (min-width: 900px) {
+  .top {
+    padding-right: 24px;
+  }
+
+  .slide {
+    padding: 0 88px 32px;
+  }
+
+  .previous {
+    left: 24px;
+  }
+
+  .next {
+    right: 24px;
+  }
+}

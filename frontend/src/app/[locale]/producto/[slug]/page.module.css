@@ -1,0 +1,24 @@
+/* Mensaje si la API no responde (ver page.tsx) */
+.error {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 80px var(--margen-lateral);
+  color: var(--color-marron);
+  text-align: center;
+}
+
+.error p {
+  margin: 0;
+}
+
+.errorLink {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--color-tinta);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+}

@@ -28,27 +28,49 @@ export function buildApiUrl(
   return url.toString();
 }
 
-/** Pide datos a la API. Devuelve null si algo sale mal. */
-export async function apiGet<T>(
+/**
+ * Resultado de pedir algo a la API:
+ * - "ok": aquí están los datos
+ * - "not-found": la API responde, pero eso no existe (404), por ejemplo una pieza borrada
+ * - "error": la API no responde o falla
+ */
+export type ApiResult<T> =
+  { status: "ok"; data: T } | { status: "not-found" } | { status: "error" };
+
+/** Pide datos a la API y dice qué ha pasado (sin romper nunca la página). */
+export async function apiFetch<T>(
   path: string,
   locale: string,
   query: Record<string, QueryValue> = {},
-): Promise<T | null> {
+): Promise<ApiResult<T>> {
   const url = buildApiUrl(path, locale, query);
   try {
     const response = await fetch(url, {
       headers: { Accept: "application/json" },
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
+    if (response.status === 404) {
+      return { status: "not-found" };
+    }
     if (!response.ok) {
       console.error(`[api] ${response.status} en ${url}`);
-      return null;
+      return { status: "error" };
     }
-    return (await response.json()) as T;
+    return { status: "ok", data: (await response.json()) as T };
   } catch (error) {
     console.error(`[api] No se pudo conectar con ${url} (${describeError(error)})`);
-    return null;
+    return { status: "error" };
   }
+}
+
+/** Pide datos a la API. Devuelve null si algo sale mal (o si no existe). */
+export async function apiGet<T>(
+  path: string,
+  locale: string,
+  query: Record<string, QueryValue> = {},
+): Promise<T | null> {
+  const result = await apiFetch<T>(path, locale, query);
+  return result.status === "ok" ? result.data : null;
 }
 
 /** Explica un error en una línea: "ECONNREFUSED", "TimeoutError"... */

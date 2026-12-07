@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { API_URL, apiGet, buildApiUrl } from "./api-client";
+import { API_URL, apiFetch, apiGet, buildApiUrl } from "./api-client";
 
 describe("buildApiUrl", () => {
   it("añade los filtros y el idioma", () => {
@@ -42,5 +42,35 @@ describe("apiGet", () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("fetch failed")));
 
     expect(await apiGet("/catalog/categories/", "es")).toBeNull();
+  });
+});
+
+describe("apiFetch", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.restoreAllMocks();
+  });
+
+  it("distingue «no existe» (404) de «la API falla»", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValueOnce(new Response("", { status: 404 }))
+        .mockResolvedValueOnce(new Response("", { status: 503 })),
+    );
+
+    expect(await apiFetch("/catalog/products/no-existe/", "es")).toEqual({ status: "not-found" });
+    expect(await apiFetch("/catalog/products/collar/", "es")).toEqual({ status: "error" });
+  });
+
+  it("con datos, los devuelve", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ slug: "collar-marea" })));
+
+    expect(await apiFetch("/catalog/products/collar-marea/", "es")).toEqual({
+      status: "ok",
+      data: { slug: "collar-marea" },
+    });
   });
 });

@@ -24,7 +24,8 @@ export type CartValue = {
   items: CartItem[];
   // Número total de piezas en la cesta
   count: number;
-  addItem: (slug: string) => void;
+  // addItem("collar-marea") añade una; addItem("collar-marea", 3) añade tres
+  addItem: (slug: string, quantity?: number) => void;
 };
 
 // Valor por defecto: una cesta vacía que no hace nada (por ejemplo, en los tests)
@@ -49,7 +50,7 @@ export function useCartCount(): number {
   return useContext(CartContext).count;
 }
 
-/** Función para añadir una pieza a la cesta: addItem("collar-marea"). */
-export function useAddToCart(): (slug: string) => void {
+/** Función para añadir a la cesta: addItem("collar-marea") o addItem("collar-marea", 2). */
+export function useAddToCart(): (slug: string, quantity?: number) => void {
   return useContext(CartContext).addItem;
 }

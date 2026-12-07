@@ -11,7 +11,7 @@ type Options = {
   locale?: "es" | "en";
   cartCount?: number;
   // Función que se llama al añadir a la cesta (en los tests, un vi.fn())
-  addItem?: (slug: string) => void;
+  addItem?: (slug: string, quantity?: number) => void;
 };
 
 /** Pinta un componente con los textos de la tienda y una cesta de prueba. */

@@ -58,6 +58,27 @@ describe("cart-store", () => {
     expect(getCartSnapshot()).toEqual([{ slug: "collar-marea", quantity: MAX_QUANTITY_PER_ITEM }]);
   });
 
+  it("puede añadir varias unidades de golpe (sin pasar del máximo)", () => {
+    addToCart("collar-marea", 3);
+    addToCart("collar-marea", 4);
+    expect(getCartSnapshot()).toEqual([{ slug: "collar-marea", quantity: 7 }]);
+
+    addToCart("collar-marea", 9);
+    expect(getCartSnapshot()).toEqual([{ slug: "collar-marea", quantity: MAX_QUANTITY_PER_ITEM }]);
+  });
+
+  it("si la cantidad es rara (0, negativa, con decimales), añade solo una", () => {
+    addToCart("collar-marea", 0);
+    addToCart("pendientes-concha", -2);
+    addToCart("aros-cuarzo-rosa", 1.5);
+
+    expect(getCartSnapshot()).toEqual([
+      { slug: "collar-marea", quantity: 1 },
+      { slug: "pendientes-concha", quantity: 1 },
+      { slug: "aros-cuarzo-rosa", quantity: 1 },
+    ]);
+  });
+
   it("avisa a los suscriptores cuando cambia la cesta", () => {
     const listener = vi.fn();
     const unsubscribe = subscribeToCart(listener);

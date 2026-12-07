@@ -1,0 +1,282 @@
+/* Ficha de producto (ver ProductView.tsx) */
+.page {
+  max-width: 1136px;
+  margin: 0 auto;
+  padding: 0 0 48px;
+}
+
+/* --- Migas de pan --- */
+.breadcrumbs {
+  padding: 16px var(--margen-lateral);
+}
+
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 0;
+  margin: 0;
+  padding: 0;
+  color: var(--color-marron);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  list-style: none;
+  text-transform: uppercase;
+}
+
+/* Barra «/» entre cada paso */
+.breadcrumbs li + li::before {
+  content: "/";
+  margin: 0 8px;
+  color: var(--color-linea);
+}
+
+.breadcrumbs a {
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  color: var(--color-tinta);
+}
+
+.breadcrumbs [aria-current="page"] {
+  color: var(--color-tinta);
+}
+
+/* --- Dos columnas en PC; en móvil, la galería de lado a lado y la información debajo --- */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--margen-lateral);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--color-dorado);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.name {
+  margin: 0 0 10px;
+  font-family: var(--fuente-titulos);
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 0 0 24px;
+  font-size: 20px;
+}
+
+.tax {
+  color: var(--color-marron);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* --- Envíos · Hecho a mano · Cambio fácil --- */
+.perks {
+  margin: 24px 0;
+  padding: 4px 0;
+  border-top: 1px solid var(--color-linea);
+  border-bottom: 1px solid var(--color-linea);
+  list-style: none;
+}
+
+.perks li {
+  padding: 9px 0;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.perks li + li {
+  border-top: 1px solid var(--color-linea);
+}
+
+.perks li::before {
+  content: "◆";
+  margin-right: 10px;
+  color: var(--color-dorado);
+  font-size: 8px;
+  vertical-align: 2px;
+}
+
+/* --- Apartados (Descripción, Materiales...) --- */
+.sections {
+  border-top: 1px solid var(--color-linea);
+}
+
+.section {
+  border-bottom: 1px solid var(--color-linea);
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  /* Sin el triángulo que pone el navegador */
+  list-style: none;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Símbolo + (cerrado) o − (abierto), dibujado con dos rayitas */
+.plusMinus {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.plusMinus::before,
+.plusMinus::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+}
+
+/* La rayita vertical solo se ve con el apartado cerrado */
+.plusMinus::after {
+  transform: rotate(90deg);
+  transition: transform 0.2s;
+}
+
+.section[open] .plusMinus::after {
+  transform: rotate(0deg);
+}
+
+.sectionBody {
+  padding: 0 0 20px;
+  color: var(--color-marron);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.sectionBody p {
+  margin: 0 0 10px;
+}
+
+.sectionBody p:last-child {
+  margin-bottom: 0;
+}
+
+.list {
+  margin: 0;
+  padding: 0 0 0 18px;
+}
+
+.sectionBody > .list {
+  margin-top: 4px;
+}
+
+ul.sectionBody {
+  padding-left: 18px;
+}
+
+/* --- También te puede gustar --- */
+.related {
+  max-width: 1136px;
+  margin: 0 auto;
+  padding: 24px 0 56px;
+  text-align: center;
+}
+
+.relatedTitle {
+  margin: 0 0 28px;
+  padding: 0 var(--margen-lateral);
+  font-family: var(--fuente-titulos);
+  font-size: 32px;
+  font-weight: 400;
+}
+
+.relatedGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px 14px;
+  margin: 0;
+  padding: 0 var(--margen-lateral);
+  list-style: none;
+  text-align: left;
+}
+
+.relatedItem {
+  display: flex;
+}
+
+.relatedItem > * {
+  flex: 1;
+}
+
+/* --- PC --- */
+@media (min-width: 900px) {
+  .page {
+    padding: 0 18px 60px;
+  }
+
+  .breadcrumbs {
+    padding: 28px 0 20px;
+  }
+
+  .layout {
+    /* Galería algo más ancha que la información (7 y 5 partes de 12) */
+    grid-template-columns: 7fr 5fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .info {
+    padding: 0;
+  }
+
+  .name {
+    font-size: 42px;
+  }
+
+  .related {
+    padding: 60px 18px 80px;
+  }
+
+  .relatedTitle {
+    margin-bottom: 40px;
+    font-size: 44px;
+  }
+
+  .relatedGrid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    padding: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plusMinus::after {
+    transition: none;
+  }
+}

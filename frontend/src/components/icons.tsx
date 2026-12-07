@@ -199,3 +199,55 @@ export function FiltersIcon({ size = 16, className }: IconProps) {
     </svg>
   );
 }
+
+// Flecha fina hacia la izquierda o la derecha (foto anterior / siguiente)
+export function ArrowIcon({
+  size = 22,
+  className,
+  direction = "right",
+}: IconProps & { direction?: "left" | "right" }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
+      {direction === "left" ? (
+        <polyline points="15 5 8 12 15 19" />
+      ) : (
+        <polyline points="9 5 16 12 9 19" />
+      )}
+    </svg>
+  );
+}
+
+// Lupa con un «+» dentro (ampliar la foto)
+export function ZoomIcon({ size = 18, className }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.1}
+      strokeLinecap="round"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <line x1="15.5" y1="15.5" x2="20.5" y2="20.5" />
+      <line x1="10.5" y1="8" x2="10.5" y2="13" />
+      <line x1="8" y1="10.5" x2="13" y2="10.5" />
+    </svg>
+  );
+}

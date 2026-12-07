@@ -56,18 +56,23 @@ export function subscribeToCart(listener: () => void): () => void {
   };
 }
 
-/** Añade una unidad de la pieza (o la mete en la cesta si no estaba). */
-export function addToCart(slug: string): void {
+/**
+ * Añade unidades de una pieza (1 si no se dice cuántas).
+ * Si ya estaba en la cesta, se suman; nunca pasa de MAX_QUANTITY_PER_ITEM.
+ */
+export function addToCart(slug: string, quantity = 1): void {
+  // Solo números enteros a partir de 1 (por si llega algo raro)
+  const amount = Number.isInteger(quantity) && quantity > 0 ? quantity : 1;
   const items = getCartSnapshot();
   const existing = items.find((item) => item.slug === slug);
 
   const newItems = existing
     ? items.map((item) =>
         item.slug === slug
-          ? { ...item, quantity: Math.min(item.quantity + 1, MAX_QUANTITY_PER_ITEM) }
+          ? { ...item, quantity: Math.min(item.quantity + amount, MAX_QUANTITY_PER_ITEM) }
           : item,
       )
-    : [...items, { slug, quantity: 1 }];
+    : [...items, { slug, quantity: Math.min(amount, MAX_QUANTITY_PER_ITEM) }];
 
   saveItems(newItems);
 }
