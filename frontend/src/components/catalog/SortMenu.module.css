@@ -1,0 +1,55 @@
+/* «Ordenar: Destacadas ⌄» (ver SortMenu.tsx) */
+.sort {
+  position: relative;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-tinta);
+  font-family: var(--fuente-texto);
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* La lista se abre debajo del botón, alineada a la derecha */
+.list {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 20;
+  min-width: 260px;
+  margin: 0;
+  padding: 8px 0;
+  border: 1px solid var(--color-linea);
+  background-color: var(--color-blanco);
+  box-shadow: 0 12px 30px rgba(43, 36, 32, 0.08);
+  list-style: none;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 18px;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.link:hover {
+  background-color: var(--color-crema);
+}
+
+/* La opción elegida, un poco más marcada */
+.link[aria-current="true"] {
+  font-weight: 400;
+}

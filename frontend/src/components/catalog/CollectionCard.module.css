@@ -1,0 +1,57 @@
+/* Tarjeta de una colección (ver CollectionCard.tsx) */
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+}
+
+.media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  margin-bottom: 16px;
+  overflow: hidden;
+  background-color: var(--color-fondo-foto);
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+/* Solo con ratón: la foto se acerca un poco */
+@media (hover: hover) {
+  .card:hover .image {
+    transform: scale(1.03);
+  }
+}
+
+.name {
+  margin: 0 0 4px;
+  font-family: var(--fuente-titulos);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.count {
+  margin: 0 0 12px;
+  color: var(--color-marron);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+.discover {
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--color-tinta);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.card:hover .discover {
+  border-bottom-color: var(--color-dorado);
+  color: var(--color-dorado);
+}

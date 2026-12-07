@@ -1,0 +1,200 @@
+/* Barra «Ordenar por · Filtros» y su panel, en móvil y tablet (ver FiltersPanel.tsx) */
+
+/* En PC se usa la otra barra (categorías en fila y «Ordenar: ...») */
+@media (min-width: 900px) {
+  .wrapper {
+    display: none;
+  }
+}
+
+/* --- Barra con los dos botones --- */
+.bar {
+  display: flex;
+  align-items: stretch;
+  border-top: 1px solid var(--color-linea);
+  border-bottom: 1px solid var(--color-linea);
+}
+
+.barButton {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 8px;
+  border: none;
+  background: none;
+  color: var(--color-tinta);
+  font-family: var(--fuente-texto);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* Línea vertical fina entre los dos botones */
+.barDivider {
+  width: 1px;
+  margin: 12px 0;
+  background-color: var(--color-linea);
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-dorado);
+}
+
+/* --- Capa borrosa (igual que la del menú) --- */
+.overlay,
+.panel {
+  --duracion-panel: 0.5s;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--duracion-panel) ease,
+    visibility var(--duracion-panel);
+}
+
+.overlay[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* --- Panel blanco que entra desde la derecha, de arriba abajo --- */
+.panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 210;
+  display: flex;
+  flex-direction: column;
+  width: min(88vw, 400px);
+  background-color: var(--color-blanco);
+  box-shadow: 0 16px 40px rgba(43, 36, 32, 0.12);
+  transform: translateX(100%);
+  visibility: hidden;
+  transition:
+    transform var(--duracion-panel) cubic-bezier(0.32, 0.72, 0, 1),
+    visibility var(--duracion-panel);
+}
+
+.panel[data-open="true"] {
+  transform: translateX(0);
+  visibility: visible;
+  /* Al abrir, visible al instante: si no, el foco no puede pasar a «Cerrar».
+     (Al cerrar sigue visible mientras sale despacio hacia la derecha.) */
+  transition:
+    transform var(--duracion-panel) cubic-bezier(0.32, 0.72, 0, 1),
+    visibility 0s;
+}
+
+.panelTop {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--alto-cabecera);
+  padding: 0 12px 0 24px;
+  border-bottom: 1px solid var(--color-linea);
+}
+
+.panelTitle {
+  margin: 0;
+  font-family: var(--fuente-texto);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.closeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-tinta);
+  cursor: pointer;
+}
+
+/* Si las opciones no caben, se hace scroll solo aquí (el botón de abajo queda fijo) */
+.panelBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 24px 24px;
+}
+
+.group {
+  padding: 18px 0 6px;
+}
+
+.group + .group {
+  border-top: 1px solid var(--color-linea);
+}
+
+.groupTitle {
+  margin: 0 0 6px;
+  color: var(--color-marron);
+  font-family: var(--fuente-texto);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.options {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.option[aria-current="true"] {
+  font-weight: 400;
+}
+
+.panelBottom {
+  flex-shrink: 0;
+  padding: 16px 24px calc(16px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-linea);
+}
+
+.showButton {
+  width: 100%;
+  min-height: 48px;
+  border: none;
+  background-color: var(--color-tinta);
+  color: var(--color-crema);
+  font-family: var(--fuente-texto);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+}

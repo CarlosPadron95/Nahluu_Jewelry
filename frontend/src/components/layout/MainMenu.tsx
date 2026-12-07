@@ -17,6 +17,7 @@ import { useEffect, useId, useRef, useState, type MouseEvent, type ReactNode } f
 
 import { CloseIcon, MenuIcon, PlusMinusIcon } from "@/components/icons";
 import { Link } from "@/i18n/navigation";
+import { keepFocusInside } from "@/lib/focus-trap";
 
 import LanguageSwitcher from "./LanguageSwitcher";
 import styles from "./MainMenu.module.css";
@@ -228,32 +229,4 @@ function MenuSection({ id, title, isOpen, onToggle, children }: MenuSectionProps
       </div>
     </li>
   );
-}
-
-/** Si el tabulador llega al final del panel, vuelve al principio (y al revés). */
-function keepFocusInside(event: KeyboardEvent, container: HTMLElement | null) {
-  if (!container) return;
-  const focusable = Array.from(
-    container.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"),
-  ).filter(isReachable);
-  if (focusable.length === 0) return;
-
-  const first = focusable[0];
-  const last = focusable[focusable.length - 1];
-
-  if (event.shiftKey && document.activeElement === first) {
-    event.preventDefault();
-    last.focus();
-  } else if (!event.shiftKey && document.activeElement === last) {
-    event.preventDefault();
-    first.focus();
-  }
-}
-
-/** Un enlace o botón se puede usar si no está en un desplegable cerrado ni oculto con CSS. */
-function isReachable(element: HTMLElement) {
-  if (element.closest("[inert]")) return false;
-  // checkVisibility() sabe si algo está oculto (por ejemplo, el idioma en PC).
-  // Los navegadores antiguos no lo tienen: entonces damos el elemento por visible.
-  return typeof element.checkVisibility === "function" ? element.checkVisibility() : true;
 }
