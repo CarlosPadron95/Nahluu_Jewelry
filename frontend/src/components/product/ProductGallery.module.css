@@ -1,0 +1,161 @@
+/* Galería de la ficha (ver ProductGallery.tsx) */
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.main {
+  position: relative;
+}
+
+/* Fila de fotos que se desliza de lado (una foto por «parada») */
+.track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  /* Sin barra de scroll a la vista */
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  position: relative;
+  flex: 0 0 100%;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  overflow: hidden;
+  border: none;
+  background-color: var(--color-fondo-foto);
+  scroll-snap-align: start;
+  cursor: zoom-in;
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 0.25s ease-out;
+}
+
+/* Hueco de color si la pieza no tiene fotos */
+.empty {
+  aspect-ratio: 3 / 4;
+  background-color: var(--color-fondo-foto);
+}
+
+/* Etiqueta «Nuevo», «Últimas unidades» o «Agotado» (igual que en las tarjetas) */
+.label {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 8px;
+  background-color: var(--color-crema);
+  color: var(--color-tinta);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.label[data-label="soldOut"] {
+  background-color: var(--color-tinta);
+  color: var(--color-crema);
+}
+
+/* Icono de lupa en la esquina de abajo a la derecha */
+.zoomHint {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.85);
+  color: var(--color-tinta);
+  pointer-events: none;
+}
+
+/* --- Móvil: puntitos --- */
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-linea);
+  transition: background-color 0.2s;
+}
+
+.dots span[data-active="true"] {
+  background-color: var(--color-tinta);
+}
+
+/* --- PC: miniaturas (en móvil no se ven) --- */
+.thumbs {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .dots {
+    display: none;
+  }
+
+  .thumbs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .thumb {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-linea);
+    background-color: var(--color-fondo-foto);
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+
+  .thumb:hover,
+  .thumb[aria-current="true"] {
+    border-color: var(--color-tinta);
+  }
+
+  .thumbImage {
+    object-fit: cover;
+  }
+}
+
+/* --- Lupa: solo en PC con ratón --- */
+@media (min-width: 900px) and (hover: hover) {
+  .slide:hover .image {
+    transform: scale(2);
+    transform-origin: var(--zoom-x, 50%) var(--zoom-y, 50%);
+    transition: none;
+  }
+}
+
+/* Si la persona prefiere menos movimiento, sin animaciones */
+@media (prefers-reduced-motion: reduce) {
+  .image,
+  .dots span {
+    transition: none;
+  }
+}

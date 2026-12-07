@@ -5,9 +5,9 @@
 // en el panel, la web lo muestra como mucho unos minutos después.
 import { cacheLife, cacheTag } from "next/cache";
 
-import { apiGet } from "./api-client";
-import { API_ORDERING, PRODUCTS_PER_PAGE, type SortOption } from "./catalog-params";
-import type { Category, Collection, Page, ProductCard } from "./types";
+import { apiFetch, apiGet, type ApiResult } from "./api-client";
+import { API_ORDERING, PRODUCTS_PER_PAGE, isValidSlug, type SortOption } from "./catalog-params";
+import type { Category, Collection, Page, ProductCard, ProductDetail } from "./types";
 
 export async function getCategories(locale: string): Promise<Category[]> {
   "use cache";
@@ -109,4 +109,20 @@ export async function getCatalogProducts(
 
   const products = [firstPage, ...otherPages].flatMap((page) => page?.results ?? []);
   return { products, total: firstPage.count };
+}
+
+/**
+ * Ficha completa de una pieza.
+ * Distingue «no existe» (para enseñar la página 404) de «la API no responde».
+ */
+export async function getProduct(locale: string, slug: string): Promise<ApiResult<ProductDetail>> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("catalog");
+
+  // Una dirección con símbolos raros no puede ser una pieza: ni preguntamos a la API
+  if (!isValidSlug(slug)) {
+    return { status: "not-found" };
+  }
+  return apiFetch<ProductDetail>(`/catalog/products/${slug}/`, locale);
 }

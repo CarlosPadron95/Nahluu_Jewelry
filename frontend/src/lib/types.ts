@@ -36,6 +36,17 @@ export type ProductCard = {
   is_sold_out: boolean;
 };
 
+// Ficha completa de una pieza (/catalog/products/<slug>/)
+export type ProductDetail = ProductCard & {
+  description: string;
+  // «Materiales y medidas»: un detalle por línea en el panel
+  details: string[];
+  // Todas las fotos, para la galería
+  images: Photo[];
+  // «También te puede gustar» (hasta 4 piezas)
+  related: ProductCard[];
+};
+
 // Las listas largas llegan por páginas
 export type Page<T> = {
   count: number;

@@ -46,6 +46,11 @@ export type SearchParams = Record<string, string | string[] | undefined>;
 // Un slug válido: letras minúsculas, números y guiones (como en la API)
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
+/** ¿Parece un slug de verdad («collar-marea»)? Así no mandamos cosas raras a la API. */
+export function isValidSlug(value: string): boolean {
+  return SLUG_PATTERN.test(value);
+}
+
 /** Si un parámetro viene repetido (?sort=a&sort=b), nos quedamos con el primero. */
 function firstValue(value: string | string[] | undefined): string | undefined {
   return Array.isArray(value) ? value[0] : value;

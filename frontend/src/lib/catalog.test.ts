@@ -1,15 +1,16 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { apiGet } from "./api-client";
-import { getCatalogProducts } from "./catalog";
+import { apiFetch, apiGet } from "./api-client";
+import { getCatalogProducts, getProduct } from "./catalog";
 import type { Page, ProductCard } from "./types";
 
 // Fuera de Next.js no hay caché: cacheLife y cacheTag no hacen nada
 vi.mock("next/cache", () => ({ cacheLife: () => {}, cacheTag: () => {} }));
 // La API de prueba: cada test decide qué responde
-vi.mock("./api-client", () => ({ apiGet: vi.fn() }));
+vi.mock("./api-client", () => ({ apiGet: vi.fn(), apiFetch: vi.fn() }));
 
 const mockedApiGet = vi.mocked(apiGet);
+const mockedApiFetch = vi.mocked(apiFetch);
 
 /** Una tanda con piezas de mentira: collar-1, collar-2... */
 function fakePage(count: number, slugs: string[]): Page<ProductCard> {
@@ -75,5 +76,25 @@ describe("getCatalogProducts", () => {
     mockedApiGet.mockResolvedValue(null);
 
     expect(await getCatalogProducts("es", { sort: "featured" }, 1)).toBeNull();
+  });
+});
+
+describe("getProduct", () => {
+  beforeEach(() => {
+    mockedApiFetch.mockReset();
+  });
+
+  it("pide la ficha de la pieza en el idioma de la página", async () => {
+    mockedApiFetch.mockResolvedValue({ status: "not-found" });
+
+    await getProduct("en", "collar-marea");
+
+    expect(mockedApiFetch).toHaveBeenCalledWith("/catalog/products/collar-marea/", "en");
+  });
+
+  it("con una dirección rara, responde «no existe» sin preguntar a la API", async () => {
+    expect(await getProduct("es", "../admin")).toEqual({ status: "not-found" });
+    expect(await getProduct("es", "Collar Marea")).toEqual({ status: "not-found" });
+    expect(mockedApiFetch).not.toHaveBeenCalled();
   });
 });

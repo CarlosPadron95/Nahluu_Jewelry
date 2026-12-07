@@ -1,0 +1,79 @@
+/* Huecos grises mientras llega la pieza (ver ProductSkeleton.tsx) */
+.skeleton {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  max-width: 1136px;
+  margin: 0 auto;
+  padding: 51px 0 48px;
+}
+
+.photo,
+.short,
+.title,
+.button {
+  background: linear-gradient(
+    90deg,
+    var(--color-fondo-foto) 0%,
+    var(--color-crema) 50%,
+    var(--color-fondo-foto) 100%
+  );
+  background-size: 200% 100%;
+  animation: brillo 1.4s ease-in-out infinite;
+}
+
+.photo {
+  aspect-ratio: 3 / 4;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 0 var(--margen-lateral);
+}
+
+.short {
+  width: 40%;
+  height: 14px;
+}
+
+.title {
+  width: 80%;
+  height: 40px;
+}
+
+.button {
+  height: 52px;
+  margin-top: 18px;
+}
+
+@keyframes brillo {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@media (min-width: 900px) {
+  .skeleton {
+    grid-template-columns: 7fr 5fr;
+    gap: 48px;
+    padding: 72px 18px 60px;
+  }
+
+  .info {
+    padding: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo,
+  .short,
+  .title,
+  .button {
+    animation: none;
+  }
+}
