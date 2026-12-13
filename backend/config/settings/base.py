@@ -62,6 +62,7 @@ THIRD_PARTY_APPS = [
 LOCAL_APPS = [
     "apps.core",
     "apps.catalog",
+    "apps.cart",
 ]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
@@ -242,6 +243,19 @@ REST_FRAMEWORK = {
 # Solo nuestro frontend (en local, http://localhost:3000)
 CORS_ALLOWED_ORIGINS = env.list("CORS_ALLOWED_ORIGINS", default=[])
 CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[])
+
+
+# --- Cesta ---
+
+# Envío gratis desde 50 € (en céntimos). De momento solo para Europa:
+# las zonas y los precios de envío llegan en la fase de envíos y pagos.
+FREE_SHIPPING_THRESHOLD_CENTS = 5000
+
+# Máximo de unidades de una misma pieza en la cesta (el mismo que en la web)
+CART_MAX_QUANTITY_PER_ITEM = 10
+
+# Máximo de piezas distintas en una cesta (para frenar peticiones enormes)
+CART_MAX_LINES = 50
 
 
 # --- Cabeceras de seguridad comunes ---

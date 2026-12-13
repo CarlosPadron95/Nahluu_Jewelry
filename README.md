@@ -20,7 +20,7 @@ Tienda online de **Nahluu Jewelry**: joyas hechas a mano en Gran Canaria en plat
 ```
 nahluu/
 ├── backend/            # API y panel de administración (Django)
-│   ├── apps/           # Aplicaciones de la tienda: core (común) y catalog (catálogo)
+│   ├── apps/           # Aplicaciones de la tienda: core (común), catalog (catálogo) y cart (cesta)
 │   ├── config/         # Configuración: settings por entorno, rutas
 │   └── requirements/   # Librerías de Python (base, dev, prod)
 ├── frontend/           # Web de la tienda (Next.js)
@@ -151,6 +151,16 @@ Filtros de la lista de productos, que se pueden combinar: `category`, `collectio
 - Nunca se envía el stock exacto, solo las etiquetas «Últimas unidades» y «Agotado».
 - Los precios van en céntimos (`price_cents`) con su moneda (`currency: "EUR"`), y la web les da formato según el idioma.
 - La lista hace siempre 3 consultas a la base de datos, haya los productos que haya, y un test lo comprueba.
+
+## API de la cesta
+
+La cesta se guarda en el navegador y no en el servidor. `POST /api/cart/` recibe lo que hay en ella (`{"items": [{"slug": "collar-marea", "quantity": 2}]}`) y lo compara con la tienda:
+
+- Devuelve cada pieza con su nombre, foto, precio y unidades, el subtotal y lo que falta para el **envío gratis desde 50 €** (de momento, solo Europa).
+- Quita las piezas agotadas o que ya no están publicadas, y dice cuáles son. De una pieza sin publicar no da el nombre.
+- Si se piden más unidades de las que quedan, o más de 10, baja la cantidad. Nunca dice cuántas quedan: solo `max_reached`, para que la web desactive el botón «+».
+- Precios y subtotal salen siempre de la base de datos: cambiar la cesta del navegador no cambia lo que se cobra.
+- No usa la sesión, así que no necesita token CSRF. Admite como mucho 50 piezas distintas y hace 2 consultas a la base de datos, haya las piezas que haya.
 
 ## Flujo de trabajo
 
