@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { apiFetch, apiGet } from "./api-client";
-import { getCatalogProducts, getProduct } from "./catalog";
-import type { Page, ProductCard } from "./types";
+import { getCatalogProducts, getProduct, getSearchShortcuts } from "./catalog";
+import type { Category, Page, ProductCard } from "./types";
 
 // Fuera de Next.js no hay caché: cacheLife y cacheTag no hacen nada
 vi.mock("next/cache", () => ({ cacheLife: () => {}, cacheTag: () => {} }));
@@ -96,5 +96,69 @@ describe("getProduct", () => {
     expect(await getProduct("es", "../admin")).toEqual({ status: "not-found" });
     expect(await getProduct("es", "Collar Marea")).toEqual({ status: "not-found" });
     expect(mockedApiFetch).not.toHaveBeenCalled();
+  });
+});
+
+describe("getCatalogProducts con búsqueda", () => {
+  beforeEach(() => {
+    mockedApiGet.mockReset();
+  });
+
+  it("manda lo buscado a la API como ?q=", async () => {
+    mockedApiGet.mockResolvedValue(fakePage(0, []));
+
+    await getCatalogProducts("es", { search: "concha", sort: "featured" }, 1);
+
+    expect(mockedApiGet).toHaveBeenCalledWith(
+      "/catalog/products/",
+      "es",
+      expect.objectContaining({ q: "concha" }),
+    );
+  });
+});
+
+describe("getSearchShortcuts", () => {
+  beforeEach(() => {
+    mockedApiGet.mockReset();
+  });
+
+  /** Una pieza de mentira con su foto. */
+  function piece(slug: string) {
+    return {
+      slug,
+      image: { url: `https://example.com/${slug}.webp`, width: 1, height: 1, alt: "" },
+    };
+  }
+
+  it("una foto por categoría con piezas, y para «Ver todo» una que no se repita", async () => {
+    const categories: Category[] = [
+      { slug: "collares", name: "Collares", product_count: 3 },
+      { slug: "pendientes", name: "Pendientes", product_count: 2 },
+      { slug: "anillos", name: "Anillos", product_count: 0 },
+    ];
+    mockedApiGet.mockImplementation(async (path, _locale, query) => {
+      if (path === "/catalog/categories/") return categories;
+      if (query?.category === "collares")
+        return { ...fakePage(3, []), results: [piece("collar-a")] };
+      if (query?.category === "pendientes")
+        return { ...fakePage(2, []), results: [piece("pendiente-a")] };
+      // Las 4 más destacadas: la primera ya sale en «Collares»
+      return { ...fakePage(5, []), results: [piece("collar-a"), piece("pendiente-b")] };
+    });
+
+    const shortcuts = await getSearchShortcuts("es");
+
+    expect(shortcuts.allImage?.url).toBe("https://example.com/pendiente-b.webp");
+    // «Anillos» no tiene piezas: no sale
+    expect(shortcuts.categories).toEqual([
+      { slug: "collares", name: "Collares", image: piece("collar-a").image },
+      { slug: "pendientes", name: "Pendientes", image: piece("pendiente-a").image },
+    ]);
+  });
+
+  it("si la API no responde, tarjetas sin foto (y sin categorías)", async () => {
+    mockedApiGet.mockResolvedValue(null);
+
+    expect(await getSearchShortcuts("es")).toEqual({ allImage: null, categories: [] });
   });
 });

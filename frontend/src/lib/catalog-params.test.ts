@@ -4,6 +4,7 @@ import {
   MAX_PAGES,
   catalogHref,
   parseCatalogParams,
+  parseSearchQuery,
   toQuery,
   withCategory,
   withNextPage,
@@ -82,6 +83,18 @@ describe("catalogHref", () => {
     expect(catalogHref({ kind: "shop" }, normal)).toEqual({ pathname: "/tienda", query: {} });
   });
 
+  it("en la búsqueda, lo buscado va siempre en la dirección, junto a los filtros", () => {
+    expect(
+      catalogHref(
+        { kind: "search", query: "concha" },
+        { ...normal, category: "collares", page: 2 },
+      ),
+    ).toEqual({
+      pathname: "/buscar",
+      query: { q: "concha", category: "collares", page: "2" },
+    });
+  });
+
   it("en una colección, la categoría va detrás del ?", () => {
     expect(
       catalogHref({ kind: "collection", slug: "oceano" }, { ...normal, category: "pendientes" }),
@@ -117,5 +130,21 @@ describe("cambios de vista", () => {
   it("«Ver más piezas» suma una tanda (sin pasar del máximo)", () => {
     expect(withNextPage(viewing).page).toBe(4);
     expect(withNextPage({ ...viewing, page: MAX_PAGES }).page).toBe(MAX_PAGES);
+  });
+});
+
+describe("parseSearchQuery", () => {
+  it("quita los espacios de sobra", () => {
+    expect(parseSearchQuery("   collar    marea  ")).toBe("collar marea");
+  });
+
+  it("sin nada buscado, devuelve vacío", () => {
+    expect(parseSearchQuery(undefined)).toBe("");
+    expect(parseSearchQuery("    ")).toBe("");
+  });
+
+  it("si viene repetido, usa el primero; y nunca pasa de 100 letras", () => {
+    expect(parseSearchQuery(["concha", "aros"])).toBe("concha");
+    expect(parseSearchQuery("a".repeat(250))).toHaveLength(100);
   });
 });

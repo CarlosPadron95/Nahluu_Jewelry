@@ -7,7 +7,7 @@ import { cacheLife, cacheTag } from "next/cache";
 
 import { apiFetch, apiGet, type ApiResult } from "./api-client";
 import { API_ORDERING, PRODUCTS_PER_PAGE, isValidSlug, type SortOption } from "./catalog-params";
-import type { Category, Collection, Page, ProductCard, ProductDetail } from "./types";
+import type { Category, Collection, Page, Photo, ProductCard, ProductDetail } from "./types";
 
 export async function getCategories(locale: string): Promise<Category[]> {
   "use cache";
@@ -50,6 +50,8 @@ export async function getHomeProducts(locale: string): Promise<ProductCard[]> {
 
 /** Qué piezas quiere ver el cliente en la tienda o en una colección. */
 export type ProductFilters = {
+  // Lo que se ha escrito en el buscador
+  search?: string;
   category?: string;
   collection?: string;
   featuredOnly?: boolean;
@@ -66,6 +68,7 @@ async function getProductPage(
   cacheLife("minutes");
   cacheTag("catalog");
   return apiGet<Page<ProductCard>>("/catalog/products/", locale, {
+    q: filters.search,
     category: filters.category,
     collection: filters.collection,
     featured: filters.featuredOnly ? "true" : undefined,
@@ -125,4 +128,55 @@ export async function getProduct(locale: string, slug: string): Promise<ApiResul
     return { status: "not-found" };
   }
   return apiFetch<ProductDetail>(`/catalog/products/${slug}/`, locale);
+}
+
+/** Tarjetas del buscador: «Ver todo» y una por categoría, cada una con su foto. */
+export type SearchShortcuts = {
+  allImage: Photo | null;
+  categories: { slug: string; name: string; image: Photo | null }[];
+};
+
+/**
+ * Las fotos de las tarjetas del buscador salen solas del catálogo:
+ * - Cada categoría: la foto de su pieza más destacada.
+ * - «Ver todo»: una pieza destacada que no salga ya en otra tarjeta.
+ * Así se actualizan cuando Andrea cambia las piezas, sin subir fotos aparte.
+ */
+export async function getSearchShortcuts(locale: string): Promise<SearchShortcuts> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("catalog");
+
+  // Solo las categorías con alguna pieza a la venta
+  const categories = (await getCategories(locale)).filter((category) => category.product_count > 0);
+
+  const [firstOfEach, topPieces] = await Promise.all([
+    Promise.all(
+      categories.map((category) =>
+        apiGet<Page<ProductCard>>("/catalog/products/", locale, {
+          category: category.slug,
+          ordering: API_ORDERING.featured,
+          page_size: 1,
+        }),
+      ),
+    ),
+    apiGet<Page<ProductCard>>("/catalog/products/", locale, {
+      ordering: API_ORDERING.featured,
+      page_size: 4,
+    }),
+  ]);
+
+  const firstPieces = firstOfEach.map((page) => page?.results[0]);
+  const usedSlugs = new Set(firstPieces.map((piece) => piece?.slug));
+  const allPiece =
+    topPieces?.results.find((piece) => !usedSlugs.has(piece.slug)) ?? topPieces?.results[0];
+
+  return {
+    allImage: allPiece?.image ?? null,
+    categories: categories.map((category, index) => ({
+      slug: category.slug,
+      name: category.name,
+      image: firstPieces[index]?.image ?? null,
+    })),
+  };
 }

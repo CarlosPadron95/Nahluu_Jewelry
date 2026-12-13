@@ -37,14 +37,26 @@ export type CatalogState = {
   category?: string;
 };
 
-/** Dónde estamos: la tienda (con o sin categoría) o una colección. */
-export type CatalogScope = { kind: "shop" } | { kind: "collection"; slug: string };
+/** Dónde estamos: la tienda (con o sin categoría), una colección o los resultados de búsqueda. */
+export type CatalogScope =
+  { kind: "shop" } | { kind: "collection"; slug: string } | { kind: "search"; query: string };
 
 // Lo que llega en searchParams: cada valor puede faltar o venir repetido
 export type SearchParams = Record<string, string | string[] | undefined>;
 
 // Un slug válido: letras minúsculas, números y guiones (como en la API)
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+// La API no acepta búsquedas de más de 100 letras
+export const MAX_SEARCH_LENGTH = 100;
+
+/**
+ * Lo que se busca, limpio: sin espacios de sobra y como mucho 100 letras.
+ * Vacío ("") si no hay nada que buscar.
+ */
+export function parseSearchQuery(value: string | string[] | undefined): string {
+  return (firstValue(value) ?? "").replace(/\s+/g, " ").trim().slice(0, MAX_SEARCH_LENGTH);
+}
 
 /** ¿Parece un slug de verdad («collar-marea»)? Así no mandamos cosas raras a la API. */
 export function isValidSlug(value: string): boolean {
@@ -94,14 +106,20 @@ export function toQuery(state: Partial<CatalogState>): Record<string, string> {
 export type CatalogHref =
   | { pathname: "/tienda"; query: Record<string, string> }
   | { pathname: "/tienda/[category]"; params: { category: string }; query: Record<string, string> }
-  | { pathname: "/colecciones/[slug]"; params: { slug: string }; query: Record<string, string> };
+  | { pathname: "/colecciones/[slug]"; params: { slug: string }; query: Record<string, string> }
+  | { pathname: "/buscar"; query: Record<string, string> };
 
 /**
  * Enlace a una vista de la tienda.
  * - En la tienda, la categoría va en la ruta: /tienda/collares
  * - En una colección, va detrás del ?: /colecciones/oceano?category=collares
+ * - En la búsqueda, también, junto a lo que se busca: /buscar?q=concha&category=collares
  */
 export function catalogHref(scope: CatalogScope, state: CatalogState): CatalogHref {
+  if (scope.kind === "search") {
+    return { pathname: "/buscar", query: { q: scope.query, ...toQuery(state) } };
+  }
+
   if (scope.kind === "collection") {
     return {
       pathname: "/colecciones/[slug]",

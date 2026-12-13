@@ -1,0 +1,124 @@
+/* Panel del buscador (ver SearchPanel.tsx) */
+
+/* --- Capa borrosa (igual que la del menú) --- */
+.overlay,
+.panel {
+  --duracion-buscador: 0.5s;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--duracion-buscador) ease,
+    visibility var(--duracion-buscador);
+}
+
+.overlay[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* --- Panel blanco que baja desde arriba y tapa la cabecera --- */
+.panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 210;
+  /* Si la pantalla es muy bajita, el panel hace scroll por dentro */
+  max-height: 100dvh;
+  overflow-y: auto;
+  background-color: var(--color-blanco);
+  box-shadow: 0 16px 40px rgba(43, 36, 32, 0.08);
+  transform: translateY(-100%);
+  visibility: hidden;
+  transition:
+    transform var(--duracion-buscador) cubic-bezier(0.32, 0.72, 0, 1),
+    visibility var(--duracion-buscador);
+}
+
+.panel[data-open="true"] {
+  transform: translateY(0);
+  visibility: visible;
+  /* Al abrir, visible al instante: si no, el foco no podría pasar a la caja */
+  transition:
+    transform var(--duracion-buscador) cubic-bezier(0.32, 0.72, 0, 1),
+    visibility 0s;
+}
+
+/* Medidas copiadas del buscador de Embrell (en una pantalla de 1536 px):
+   60 px de aire arriba, caja de 650 × 46 en el centro, ✕ a la derecha,
+   60 px hasta las tarjetas y 64 px de aire abajo. */
+.inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 14px var(--margen-lateral) 24px;
+  box-sizing: content-box;
+}
+
+/* Caja de búsqueda y ✕ a su derecha */
+.top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.form {
+  flex: 1;
+}
+
+.closeButton {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-tinta);
+  cursor: pointer;
+}
+
+@media (min-width: 900px) {
+  .inner {
+    padding: 60px 48px 64px;
+  }
+
+  /* Tres columnas: hueco · caja · ✕, para que la caja quede justo en el centro */
+  .top {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 650px) 1fr;
+    gap: 24px;
+    margin-bottom: 60px;
+  }
+
+  .form {
+    grid-column: 2;
+  }
+
+  /* La ✕ termina alineada con el final de la fila de tarjetas, como en Embrell */
+  .closeButton {
+    grid-column: 3;
+    justify-self: end;
+    margin-right: -5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .panel,
+  .panel[data-open="true"] {
+    transition: none;
+  }
+}

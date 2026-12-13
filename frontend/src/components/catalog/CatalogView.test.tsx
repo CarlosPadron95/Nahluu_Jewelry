@@ -170,6 +170,31 @@ describe("CatalogView", () => {
     );
   });
 
+  it("en la búsqueda sin resultados, enseña su propio mensaje y lleva a la tienda", () => {
+    renderWithProviders(
+      <CatalogView
+        scope={{ kind: "search", query: "zzz" }}
+        state={normal}
+        categories={categories}
+        result={{ products: [], total: 0 }}
+        header={{ eyebrow: "Buscar", title: "«zzz»" }}
+        emptyText="No hemos encontrado piezas para «zzz»."
+      />,
+    );
+
+    expect(screen.getByText("No hemos encontrado piezas para «zzz».")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Ver todas las piezas" })).toHaveAttribute(
+      "href",
+      "/tienda",
+    );
+    // Los filtros de categoría mantienen lo buscado
+    const filters = screen.getByRole("navigation", { name: "Filtrar por categoría" });
+    expect(within(filters).getByRole("link", { name: "Collares" })).toHaveAttribute(
+      "href",
+      "/buscar?q=zzz&category=collares",
+    );
+  });
+
   it("si la API no responde, avisa con calma", () => {
     renderWithProviders(
       <CatalogView

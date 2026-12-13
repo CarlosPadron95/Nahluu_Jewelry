@@ -150,6 +150,21 @@
     "error": "Ahora mismo no podemos cargar las piezas. Vuelve a intentarlo en unos minutos.",
     "loading": "Cargando piezas…"
   },
+  "search": {
+    "label": "Buscar en Nahluu",
+    "placeholder": "Buscar en Nahluu",
+    "submit": "Buscar",
+    "close": "Cerrar el buscador",
+    "panelLabel": "Buscador",
+    "shortcutsLabel": "Explorar la tienda",
+    "viewAll": "Ver todo",
+    "eyebrow": "Buscar",
+    "emptyTitle": "Buscar en Nahluu",
+    "emptyQuery": "Escribe el nombre de una pieza o lo que buscas: concha, cuarzo, collar…",
+    "resultsTitle": "«{query}»",
+    "noResults": "No hemos encontrado piezas para «{query}». Prueba con otra palabra o mira toda la tienda.",
+    "metaTitle": "Buscar"
+  },
   "notFound": {
     "title": "Esta página se la ha llevado la marea",
     "text": "No encontramos lo que buscas. Puede que la dirección esté mal escrita o que la pieza ya no esté disponible.",
