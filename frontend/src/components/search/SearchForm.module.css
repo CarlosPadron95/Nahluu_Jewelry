@@ -1,0 +1,89 @@
+/* Caja de búsqueda (ver SearchForm.tsx), con las medidas y el gris del buscador de Embrell:
+   650 × 46 px, fondo gris claro, esquinas apenas redondeadas y lupa a la derecha.
+   En el panel (fondo blanco) va gris; sobre fondo crema, con la clase onCream, va blanca. */
+.form {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.input {
+  width: 100%;
+  height: 46px;
+  padding: 0 52px 0 20px;
+  border: 1px solid transparent;
+  /* Esquinas apenas redondeadas, como en Embrell */
+  border-radius: 3px;
+  /* Gris claro, el mismo tono que Embrell */
+  background-color: #f3f3f3;
+  color: var(--color-tinta);
+  font-family: var(--fuente-texto);
+  /* 17 px en el móvil (nunca menos de 16: con menos, el iPhone amplía la página al tocar la caja) */
+  font-size: 17px;
+  font-weight: 300;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* «Buscar en Nahluu»: gris oscuro, pero más claro que el texto que se escribe */
+.input::placeholder {
+  color: #3d3d3d;
+  opacity: 1;
+}
+
+/* Al escribir: en vez del contorno dorado del resto de la web, una línea gris fina
+   (sigue avisando de dónde está el foco, y encaja con el gris de la caja) */
+.input:focus-visible {
+  border-color: #767676;
+  outline: none;
+}
+
+/* Sin la ✕ que algunos navegadores ponen dentro de las cajas de búsqueda */
+.input::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* Sobre fondo crema (página de resultados): caja blanca con línea fina */
+.onCream .input {
+  border-color: var(--color-linea);
+  background-color: var(--color-blanco);
+}
+
+.submit {
+  position: absolute;
+  right: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-tinta);
+  cursor: pointer;
+}
+
+/* En el móvil, la lupa un poco más pequeña (en PC, el tamaño de Embrell) */
+.submit svg {
+  width: 24px;
+  height: 24px;
+}
+
+@media (min-width: 900px) {
+  .submit svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .input {
+    padding-left: 25px;
+    font-size: 15px;
+  }
+
+  /* La lupa queda a 22 px del borde derecho, como en Embrell */
+  .submit {
+    right: 10px;
+  }
+}

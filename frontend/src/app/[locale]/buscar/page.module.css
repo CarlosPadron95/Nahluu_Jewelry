@@ -1,0 +1,32 @@
+/* Página de búsqueda (ver page.tsx) */
+
+/* La caja para buscar, centrada debajo del título */
+.searchBox {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 24px var(--margen-lateral) 28px;
+}
+
+.hint {
+  margin: 14px 0 0;
+  color: var(--color-marron);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Tarjetas «Ver todo», «Collares», «Pendientes» cuando aún no se ha buscado nada */
+.shortcuts {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px var(--margen-lateral) 64px;
+}
+
+@media (min-width: 900px) {
+  .searchBox {
+    padding: 32px 0 40px;
+  }
+
+  .shortcuts {
+    padding: 24px 48px 90px;
+  }
+}

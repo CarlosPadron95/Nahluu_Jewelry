@@ -68,6 +68,9 @@
   max-height: 100dvh;
   overflow-y: auto;
   padding: 0 32px 28px var(--margen-cabecera);
+  /* Solo se ve la esquina de abajo a la derecha (las otras tocan el borde
+     de la pantalla): un redondeo mínimo */
+  border-bottom-right-radius: 4px;
   background-color: var(--color-blanco);
   box-shadow: 0 16px 40px rgba(43, 36, 32, 0.12);
   /* Cerrado: escondido a la izquierda de la pantalla */

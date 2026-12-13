@@ -43,14 +43,19 @@
   white-space: nowrap;
 }
 
-/* Lupa: solo el icono, con zona de toque cómoda (40 × 44 px, como la cesta) */
+/* Lupa: solo el icono, con zona de toque cómoda (40 × 44 px, como la cesta).
+   Es un botón (abre el panel del buscador): quitamos el borde y el fondo de los botones. */
 .search {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 40px;
   height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
   color: var(--color-tinta);
+  cursor: pointer;
 }
 
 /* En el móvil el idioma no cabe en la cabecera: está dentro del menú.

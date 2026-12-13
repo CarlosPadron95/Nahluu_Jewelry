@@ -5,23 +5,26 @@
 //              (en el móvil el idioma está dentro del menú)
 //
 // Es un componente de servidor: pide a la API las categorías y colecciones
-// y se las pasa al menú, que es la parte interactiva.
+// (para el menú) y las fotos de las tarjetas del buscador, y se las pasa
+// a esas partes interactivas.
 import { getTranslations } from "next-intl/server";
 
 import CartButton from "@/components/cart/CartButton";
-import { SearchIcon } from "@/components/icons";
 import { Link } from "@/i18n/navigation";
-import { getCategories, getCollections } from "@/lib/catalog";
+import { getCategories, getCollections, getSearchShortcuts } from "@/lib/catalog";
 
 import styles from "./Header.module.css";
 import LanguageSwitcher from "./LanguageSwitcher";
 import MainMenu from "./MainMenu";
 import type { NavData } from "./nav-data";
+import SearchPanel from "./SearchPanel";
 
 export default async function Header({ locale }: { locale: string }) {
-  const t = await getTranslations({ locale, namespace: "header" });
   const tCommon = await getTranslations({ locale, namespace: "common" });
-  const navData = await getNavData(locale);
+  const [navData, searchShortcuts] = await Promise.all([
+    getNavData(locale),
+    getSearchShortcuts(locale),
+  ]);
 
   return (
     <header className={styles.header}>
@@ -36,11 +39,7 @@ export default async function Header({ locale }: { locale: string }) {
 
         {/* Orden: lupa, cesta e idioma */}
         <div className={styles.right}>
-          <Link href="/buscar" className={styles.search}>
-            <SearchIcon />
-            {/* Solo se ve la lupa; el texto es para los lectores de pantalla */}
-            <span className="sr-only">{t("search")}</span>
-          </Link>
+          <SearchPanel shortcuts={searchShortcuts} buttonClassName={styles.search} />
           <CartButton />
           <LanguageSwitcher className={styles.language} />
         </div>

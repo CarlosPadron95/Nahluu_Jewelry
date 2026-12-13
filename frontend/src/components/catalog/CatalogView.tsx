@@ -9,6 +9,7 @@
 //
 // La página (app/[locale]/tienda/...) busca los datos y se los pasa a este componente.
 import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
 
 import ProductCard from "@/components/product/ProductCard";
 import { Link } from "@/i18n/navigation";
@@ -48,9 +49,21 @@ type Props = {
     intro?: string;
     image?: Photo | null;
   };
+  // Algo más debajo de la cabecera (en la búsqueda, la caja para buscar otra cosa)
+  headerExtra?: ReactNode;
+  // Mensaje propio cuando no hay ninguna pieza (en la búsqueda: «No hemos encontrado...»)
+  emptyText?: string;
 };
 
-export default function CatalogView({ scope, state, categories, result, header }: Props) {
+export default function CatalogView({
+  scope,
+  state,
+  categories,
+  result,
+  header,
+  headerExtra,
+  emptyText,
+}: Props) {
   const t = useTranslations("catalog");
 
   const sortOptions: ViewOption[] = SORT_OPTIONS.map((sort) => ({
@@ -80,6 +93,7 @@ export default function CatalogView({ scope, state, categories, result, header }
   return (
     <>
       <CatalogHeader {...header} />
+      {headerExtra}
 
       <div className={styles.catalog}>
         {/* --- Barra de filtros de PC --- */}
@@ -117,16 +131,16 @@ export default function CatalogView({ scope, state, categories, result, header }
           <p className={styles.mobileCount}>{t("piecesCount", { count: total })}</p>
         )}
 
-        <Results scope={scope} state={state} result={result} />
+        <Results scope={scope} state={state} result={result} emptyText={emptyText} />
       </div>
     </>
   );
 }
 
-type ResultsProps = Pick<Props, "scope" | "state" | "result">;
+type ResultsProps = Pick<Props, "scope" | "state" | "result" | "emptyText">;
 
 /** La rejilla de piezas, o un mensaje si no hay ninguna. */
-function Results({ scope, state, result }: ResultsProps) {
+function Results({ scope, state, result, emptyText }: ResultsProps) {
   const t = useTranslations("catalog");
 
   // La API no responde: lo decimos con calma (la cabecera y el menú siguen funcionando)
@@ -142,8 +156,9 @@ function Results({ scope, state, result }: ResultsProps) {
     const isFiltered = Boolean(state.category || state.featuredOnly);
     return (
       <div className={styles.message}>
-        <p>{isFiltered ? t("emptyFiltered") : t("empty")}</p>
-        {(isFiltered || scope.kind === "collection") && (
+        <p>{isFiltered ? t("emptyFiltered") : (emptyText ?? t("empty"))}</p>
+        {/* Con filtros: quitarlos. En una colección o una búsqueda: ir a toda la tienda. */}
+        {(isFiltered || scope.kind !== "shop") && (
           <Link
             href={
               isFiltered

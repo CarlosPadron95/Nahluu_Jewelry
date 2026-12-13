@@ -150,6 +150,21 @@
     "error": "We can't load the pieces right now. Please try again in a few minutes.",
     "loading": "Loading pieces…"
   },
+  "search": {
+    "label": "Search Nahluu",
+    "placeholder": "Search Nahluu",
+    "submit": "Search",
+    "close": "Close search",
+    "panelLabel": "Search",
+    "shortcutsLabel": "Explore the shop",
+    "viewAll": "View all",
+    "eyebrow": "Search",
+    "emptyTitle": "Search Nahluu",
+    "emptyQuery": "Type the name of a piece or what you're looking for: shell, quartz, necklace…",
+    "resultsTitle": "“{query}”",
+    "noResults": "We couldn't find any pieces for “{query}”. Try another word or browse the whole shop.",
+    "metaTitle": "Search"
+  },
   "notFound": {
     "title": "This page was swept away by the tide",
     "text": "We can't find what you're looking for. The address may be mistyped, or the piece may no longer be available.",
