@@ -162,3 +162,20 @@
 .confirmButton:hover {
   background-color: #423832;
 }
+
+/* --- Página de la cesta en PC: foto y textos más grandes --- */
+@media (min-width: 900px) {
+  .line[data-size="large"] {
+    gap: 24px;
+    padding: 24px 0;
+  }
+
+  .line[data-size="large"] .photo {
+    width: 128px;
+  }
+
+  .line[data-size="large"] .name,
+  .line[data-size="large"] .total {
+    font-size: 16px;
+  }
+}

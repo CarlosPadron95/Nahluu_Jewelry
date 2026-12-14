@@ -1,0 +1,161 @@
+/* Página de la cesta (ver CartPageView.tsx) */
+.page {
+  max-width: 1136px;
+  margin: 0 auto;
+  padding: 32px var(--margen-lateral) 64px;
+}
+
+.title {
+  margin: 0 0 20px;
+  font-family: var(--fuente-titulos);
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+/* El título recibe el foco al quitar una pieza: sin recuadro al hacer clic */
+.title:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.count {
+  color: var(--color-marron);
+  font-size: 0.7em;
+}
+
+.notices {
+  margin-bottom: 20px;
+}
+
+/* --- Piezas y resumen --- */
+.layout {
+  display: grid;
+  gap: 32px;
+}
+
+.lines {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-linea);
+  list-style: none;
+}
+
+/* Mientras se comprueba un cambio, los precios se ven un poco más suaves */
+.lines[aria-busy="true"] {
+  opacity: 0.75;
+  transition: opacity 0.2s;
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  background-color: var(--color-blanco);
+}
+
+.summaryTitle {
+  margin: 0;
+  font-family: var(--fuente-texto);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.subtotal {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-linea);
+  font-size: 16px;
+}
+
+.note {
+  margin: -10px 0 0;
+  color: var(--color-marron);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* --- Botones --- */
+.primaryButton,
+.secondaryButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 28px;
+  border: 1px solid var(--color-tinta);
+  font-family: var(--fuente-texto);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.primaryButton {
+  background-color: var(--color-tinta);
+  color: var(--color-blanco);
+}
+
+.primaryButton:hover {
+  background-color: #423832;
+}
+
+.secondaryButton {
+  background-color: transparent;
+  color: var(--color-tinta);
+}
+
+.secondaryButton:hover {
+  background-color: var(--color-tinta);
+  color: var(--color-blanco);
+}
+
+/* --- Cesta vacía o error --- */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  padding-bottom: 24px;
+}
+
+.emptyText {
+  margin: 0;
+  color: var(--color-marron);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* --- PC --- */
+@media (min-width: 900px) {
+  .page {
+    padding: 56px 18px 96px;
+  }
+
+  .title {
+    margin-bottom: 32px;
+    font-size: 44px;
+  }
+
+  /* Piezas a la izquierda; resumen a la derecha, quieto al bajar */
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 56px;
+    align-items: start;
+  }
+
+  .summary {
+    position: sticky;
+    top: calc(var(--alto-cabecera) + 24px);
+    padding: 32px;
+  }
+}

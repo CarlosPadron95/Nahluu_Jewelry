@@ -32,6 +32,7 @@ import { formatPrice } from "@/lib/money";
 import { CART_DRAWER_ID, useCart } from "./cart-context";
 import styles from "./CartDrawer.module.css";
 import CartLineItem from "./CartLineItem";
+import CartLineSkeleton from "./CartLineSkeleton";
 import CartNotices from "./CartNotices";
 import FreeShippingBar from "./FreeShippingBar";
 import { useCheckedCart } from "./use-checked-cart";
@@ -150,8 +151,8 @@ export default function CartDrawer() {
           <div className={styles.body} aria-busy="true">
             <p className="sr-only">{t("loading")}</p>
             <ul className={styles.lines}>
-              <LineSkeleton />
-              <LineSkeleton />
+              <CartLineSkeleton />
+              <CartLineSkeleton />
             </ul>
           </div>
         )}
@@ -174,7 +175,7 @@ export default function CartDrawer() {
                 ))}
                 {/* Piezas recién añadidas que la API aún no ha comprobado */}
                 {Array.from({ length: view.pendingCount }, (_, index) => (
-                  <LineSkeleton key={`pendiente-${index}`} />
+                  <CartLineSkeleton key={`pendiente-${index}`} />
                 ))}
               </ul>
             </div>
@@ -193,18 +194,5 @@ export default function CartDrawer() {
         )}
       </div>
     </>
-  );
-}
-
-/** Una pieza gris mientras carga. */
-function LineSkeleton() {
-  return (
-    <li className={styles.skeletonLine} aria-hidden="true">
-      <span className={styles.skeletonPhoto} />
-      <span className={styles.skeletonText}>
-        <span />
-        <span />
-      </span>
-    </li>
   );
 }

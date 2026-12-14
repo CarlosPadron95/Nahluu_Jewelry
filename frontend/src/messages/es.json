@@ -200,5 +200,13 @@
     "soldOutRemoved": "«{name}» se ha agotado y la hemos quitado de tu cesta.",
     "unavailableRemoved": "Una pieza ya no está disponible y la hemos quitado de tu cesta.",
     "reduced": "Hemos ajustado las unidades de «{name}» a las que quedan."
+  },
+  "cartPage": {
+    "metaTitle": "Cesta",
+    "title": "Tu cesta",
+    "summary": "Resumen",
+    "continueShopping": "Seguir comprando",
+    "featuredEyebrow": "Hecho a mano en Gran Canaria",
+    "featuredTitle": "Piezas destacadas"
   }
 }

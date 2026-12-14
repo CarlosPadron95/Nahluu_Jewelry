@@ -200,40 +200,6 @@ ul.sectionBody {
   padding-left: 18px;
 }
 
-/* --- También te puede gustar --- */
-.related {
-  max-width: 1136px;
-  margin: 0 auto;
-  padding: 24px 0 56px;
-  text-align: center;
-}
-
-.relatedTitle {
-  margin: 0 0 28px;
-  padding: 0 var(--margen-lateral);
-  font-family: var(--fuente-titulos);
-  font-size: 32px;
-  font-weight: 400;
-}
-
-.relatedGrid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 26px 14px;
-  margin: 0;
-  padding: 0 var(--margen-lateral);
-  list-style: none;
-  text-align: left;
-}
-
-.relatedItem {
-  display: flex;
-}
-
-.relatedItem > * {
-  flex: 1;
-}
-
 /* --- PC --- */
 @media (min-width: 900px) {
   .page {
@@ -257,21 +223,6 @@ ul.sectionBody {
 
   .name {
     font-size: 42px;
-  }
-
-  .related {
-    padding: 60px 18px 80px;
-  }
-
-  .relatedTitle {
-    margin-bottom: 40px;
-    font-size: 44px;
-  }
-
-  .relatedGrid {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-    padding: 0;
   }
 }
 

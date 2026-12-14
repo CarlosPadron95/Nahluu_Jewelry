@@ -12,17 +12,14 @@
 // La página (app/[locale]/producto/[slug]/page.tsx) busca la pieza y se la pasa aquí.
 import { useLocale, useTranslations } from "next-intl";
 
-import ProductCard from "@/components/product/ProductCard";
 import { Link } from "@/i18n/navigation";
 import { formatPrice } from "@/lib/money";
 import type { ProductDetail } from "@/lib/types";
 
 import ProductGallery from "./ProductGallery";
 import ProductPurchase from "./ProductPurchase";
+import ProductRow from "./ProductRow";
 import styles from "./ProductView.module.css";
-
-// «También te puede gustar»: 2 columnas en móvil y 4 en PC
-const RELATED_SIZES = "(min-width: 1140px) 265px, (min-width: 900px) 24vw, 50vw";
 
 export default function ProductView({ product }: { product: ProductDetail }) {
   const t = useTranslations("productPage");
@@ -162,19 +159,12 @@ export default function ProductView({ product }: { product: ProductDetail }) {
       </div>
 
       {product.related.length > 0 && (
-        <section className={styles.related} aria-labelledby="tambien-te-puede-gustar">
-          <p className={styles.eyebrow}>{t("relatedEyebrow")}</p>
-          <h2 id="tambien-te-puede-gustar" className={styles.relatedTitle}>
-            {t("relatedTitle")}
-          </h2>
-          <ul className={styles.relatedGrid}>
-            {product.related.map((item) => (
-              <li key={item.slug} className={styles.relatedItem}>
-                <ProductCard product={item} sizes={RELATED_SIZES} />
-              </li>
-            ))}
-          </ul>
-        </section>
+        <ProductRow
+          id="tambien-te-puede-gustar"
+          eyebrow={t("relatedEyebrow")}
+          title={t("relatedTitle")}
+          products={product.related}
+        />
       )}
     </>
   );
