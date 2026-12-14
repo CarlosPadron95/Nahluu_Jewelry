@@ -2,8 +2,8 @@
 Grupo de permisos para el equipo de la tienda (por ejemplo, Andrea).
 
 Principio de "mínimo privilegio": cada persona solo puede hacer lo que
-necesita. El equipo de la tienda gestiona el catálogo (y más adelante
-los pedidos), pero NO puede crear usuarios, cambiar permisos ni tocar
+necesita. El equipo de la tienda gestiona el catálogo y los envíos (y más
+adelante los pedidos), pero NO puede crear usuarios, cambiar permisos ni tocar
 la seguridad del panel. Eso queda solo para el superusuario.
 
 El grupo se crea y se actualiza solo cada vez que se ejecuta
@@ -17,8 +17,9 @@ from django.db import DEFAULT_DB_ALIAS
 
 SHOP_STAFF_GROUP = "Equipo de la tienda"
 
-# Aplicaciones que el equipo puede gestionar (ver, añadir, cambiar y borrar)
-SHOP_STAFF_APPS = ["catalog"]
+# Aplicaciones que el equipo puede gestionar (ver, añadir, cambiar y borrar):
+# el catálogo y las zonas de envío
+SHOP_STAFF_APPS = ["catalog", "shipping"]
 
 
 def ensure_shop_staff_group(using=DEFAULT_DB_ALIAS, **kwargs):

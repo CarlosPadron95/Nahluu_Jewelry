@@ -7,6 +7,7 @@ from rest_framework.response import Response
 
 from apps.core.i18n import LanguageContextMixin, translated
 from apps.core.money import CURRENCY
+from apps.shipping.quotes import quote_shipping
 
 from .cart import check_cart
 from .serializers import CartInputSerializer, CartProductSerializer
@@ -18,6 +19,7 @@ class CartCheckView(LanguageContextMixin, generics.GenericAPIView):
 
     Recibe:
         {"items": [{"slug": "collar-marea", "quantity": 2}, ...]}
+        y, al pagar, también "destination": "FR" (a dónde se envía)
 
     Devuelve:
         lines           piezas que se quedan, con nombre, foto, precio y unidades
@@ -25,6 +27,8 @@ class CartCheckView(LanguageContextMixin, generics.GenericAPIView):
         item_count      unidades en total
         subtotal_cents  suma de las piezas (impuestos incluidos)
         free_shipping   umbral del envío gratis y lo que falta para llegar
+        shipping        precio, plazo y aviso de aduanas del destino (null sin destino)
+        total_cents     subtotal + envío (null sin destino o si no se envía allí)
 
     Es POST (y no GET) porque la cesta va en el cuerpo de la petición,
     pero no guarda ni cambia nada en la base de datos.
@@ -43,6 +47,13 @@ class CartCheckView(LanguageContextMixin, generics.GenericAPIView):
 
         cart = check_cart(data.validated_data["items"])
         context = self.get_serializer_context()
+
+        # Envío: solo si la web dice a dónde (al pagar)
+        destination = data.validated_data.get("destination")
+        quote = quote_shipping(destination, cart.subtotal_cents) if destination else None
+        total_cents = (
+            cart.subtotal_cents + quote.price_cents if quote and quote.is_available else None
+        )
 
         return Response(
             {
@@ -76,5 +87,7 @@ class CartCheckView(LanguageContextMixin, generics.GenericAPIView):
                     "threshold_cents": settings.FREE_SHIPPING_THRESHOLD_CENTS,
                     "remaining_cents": cart.free_shipping_remaining_cents,
                 },
+                "shipping": quote.as_dict(context["language"]) if quote else None,
+                "total_cents": total_cents,
             }
         )

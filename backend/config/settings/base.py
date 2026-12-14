@@ -54,6 +54,8 @@ THIRD_PARTY_APPS = [
     "django_otp",
     "django_otp.plugins.otp_totp",
     "django_otp.plugins.otp_static",
+    # Nombres de los países en español y en inglés (zonas de envío)
+    "django_countries",
     # Bloqueo tras varios intentos fallidos de contraseña
     "axes",
 ]
@@ -63,6 +65,7 @@ LOCAL_APPS = [
     "apps.core",
     "apps.catalog",
     "apps.cart",
+    "apps.shipping",
 ]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS

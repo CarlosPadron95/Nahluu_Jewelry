@@ -143,11 +143,11 @@ def test_entrar_bien_borra_los_fallos_anteriores(client, carlos):
 # --- Permisos del equipo de la tienda ---
 
 
-def test_el_grupo_del_equipo_solo_gestiona_el_catalogo(db):
+def test_el_grupo_del_equipo_solo_gestiona_el_catalogo_y_los_envios(db):
     group = Group.objects.get(name=SHOP_STAFF_GROUP)
     app_labels = set(group.permissions.values_list("content_type__app_label", flat=True))
 
-    assert app_labels == {"catalog"}
+    assert app_labels == {"catalog", "shipping"}
 
 
 @pytest.fixture
@@ -161,6 +161,11 @@ def andrea_client(client, db):
 def test_el_equipo_puede_gestionar_productos(andrea_client):
     assert andrea_client.get(f"{ADMIN_URL}catalog/product/").status_code == 200
     assert andrea_client.get(f"{ADMIN_URL}catalog/product/add/").status_code == 200
+
+
+def test_el_equipo_puede_gestionar_las_zonas_de_envio(andrea_client):
+    assert andrea_client.get(f"{ADMIN_URL}shipping/shippingzone/").status_code == 200
+    assert andrea_client.get(f"{ADMIN_URL}shipping/shippingzone/add/").status_code == 200
 
 
 def test_el_equipo_no_puede_tocar_usuarios_ni_la_seguridad(andrea_client):

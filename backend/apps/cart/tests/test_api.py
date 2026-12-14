@@ -52,6 +52,8 @@ def test_cesta_vacia(client, db):
         "subtotal_cents": 0,
         "currency": "EUR",
         "free_shipping": {"threshold_cents": 5000, "remaining_cents": 5000},
+        "shipping": None,
+        "total_cents": None,
     }
 
 

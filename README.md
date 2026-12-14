@@ -20,7 +20,7 @@ Tienda online de **Nahluu Jewelry**: joyas hechas a mano en Gran Canaria en plat
 ```
 nahluu/
 ├── backend/            # API y panel de administración (Django)
-│   ├── apps/           # Aplicaciones de la tienda: core (común), catalog (catálogo) y cart (cesta)
+│   ├── apps/           # Aplicaciones de la tienda: core (común), catalog (catálogo), cart (cesta) y shipping (envíos)
 │   ├── config/         # Configuración: settings por entorno, rutas
 │   └── requirements/   # Librerías de Python (base, dev, prod)
 ├── frontend/           # Web de la tienda (Next.js)
@@ -164,6 +164,19 @@ La cesta se guarda en el navegador y no en el servidor. `POST /api/cart/` recibe
 - Si se piden más unidades de las que quedan, o más de 10, baja la cantidad. Nunca dice cuántas quedan: solo `max_reached`, para que la web desactive el botón «+».
 - Precios y subtotal salen siempre de la base de datos: cambiar la cesta del navegador no cambia lo que se cobra.
 - No usa la sesión, así que no necesita token CSRF. Admite como mucho 50 piezas distintas y hace 2 consultas a la base de datos, haya las piezas que haya.
+- Si se le manda también el destino (`"destination": "FR"`), calcula el envío y el total (ver más abajo).
+
+## Envíos
+
+Las **zonas de envío** se crean y se cambian en el panel (*Envíos → Zonas de envío*), sin tocar código. Cada zona tiene sus destinos, el precio, el importe a partir del cual el envío es gratis (opcional), el plazo que ve el cliente en español y en inglés y si hay que avisarle de posibles impuestos de aduanas al recibir.
+
+- Un **destino** es un país (`FR`, `DE`, `US`...), salvo España, que va en cinco partes porque el envío desde Gran Canaria es distinto: península (`ES`), Canarias (`ES-CN`), Baleares (`ES-IB`), Ceuta (`ES-CE`) y Melilla (`ES-ML`). La parte de España sale del código postal (35 y 38 → Canarias, 07 → Baleares...).
+- Un destino solo puede estar en **una zona activa**: el panel no deja guardar una zona que repita destinos.
+- Los nombres de los países, en español y en inglés, salen de [django-countries](https://github.com/SmileyChris/django-countries).
+- `GET /api/shipping/destinations/` devuelve los destinos de las zonas activas, con su nombre y ordenados: es la lista del desplegable «País de envío».
+- `POST /api/cart/` con `"destination"` devuelve el precio del envío (0 si se llega al envío gratis de la zona), el plazo, el aviso de aduanas y el total.
+
+Para probar en local, `python manage.py crear_zonas_de_prueba` crea cuatro zonas **de prueba** con precios inventados (1, 2, 3 y 4 €). Todas se llaman «PRUEBA · ...» y el comando solo funciona con `DJANGO_DEBUG=true`, así que no llegan a producción. Allí las zonas se crean a mano en el panel con los precios de verdad.
 
 ## Flujo de trabajo
 
@@ -181,6 +194,7 @@ La rama `main` está protegida: no admite `push` directo ni `force push`, y solo
 | Tests del backend | `backend/` | `pytest` |
 | Crear migraciones | `backend/` | `python manage.py makemigrations` |
 | Aplicar migraciones | `backend/` | `python manage.py migrate` |
+| Zonas de envío de prueba | `backend/` | `python manage.py crear_zonas_de_prueba` |
 | Estilo del backend | `backend/` | `ruff check .` y `ruff format .` |
 | Revisión de seguridad | `backend/` | `python manage.py check --deploy --settings=config.settings.prod` |
 | Estilo del frontend | `frontend/` | `npm run lint` y `npm run format` |
@@ -195,7 +209,7 @@ La rama `main` está protegida: no admite `push` directo ni `force push`, y solo
   - **Verificación en dos pasos obligatoria** para todos, también para el superusuario: contraseña más código de la app del móvil, con códigos de emergencia de un solo uso.
   - **Bloqueo de 30 minutos tras 5 intentos fallidos** (django-axes), contado por usuario e IP real de la conexión, sin fiarse de cabeceras que se pueden falsificar.
   - Contraseñas de al menos 12 caracteres y sesiones que caducan a las 8 horas.
-- **Mínimo privilegio:** el grupo «Equipo de la tienda» gestiona el catálogo, pero no puede tocar usuarios, permisos ni la seguridad. Sus permisos se definen en el código (`apps/core/groups.py`) y se aplican en cada `migrate`.
+- **Mínimo privilegio:** el grupo «Equipo de la tienda» gestiona el catálogo y las zonas de envío, pero no puede tocar usuarios, permisos ni la seguridad. Sus permisos se definen en el código (`apps/core/groups.py`) y se aplican en cada `migrate`.
 - Ninguna clave se guarda en el código: todo va en archivos `.env` (ignorados por Git) y en el panel de Render.
 - Los tests nunca se conectan a servicios externos: Cloudinary se sustituye por un falso que apunta lo que recibe.
 - Antes de cada commit, **gitleaks** comprueba que no se sube ninguna clave por error, y GitHub Actions lo vuelve a comprobar en todo el historial.
