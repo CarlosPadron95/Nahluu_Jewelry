@@ -200,7 +200,21 @@ describe("CartDrawer", () => {
     expect(within(drawer).getByText("No quedan más unidades")).toBeInTheDocument();
   });
 
-  it("«Quitar» quita la pieza y el foco pasa al título", async () => {
+  it("«Quitar» pregunta antes de quitar nada", async () => {
+    const user = userEvent.setup();
+    addToCart("collar-marea");
+    renderCart();
+    const drawer = await openCart(user);
+
+    await user.click(
+      await within(drawer).findByRole("button", { name: "Quitar «Collar Marea» de la cesta" }),
+    );
+
+    expect(within(drawer).getByText("¿Quitar esta pieza de tu cesta?")).toHaveFocus();
+    expect(getCartSnapshot()).toEqual([{ slug: "collar-marea", quantity: 1 }]);
+  });
+
+  it("«Sí, quitar» quita la pieza y el foco pasa al título", async () => {
     const user = userEvent.setup();
     addToCart("collar-marea");
     addToCart("pendientes-brisa");
@@ -210,10 +224,50 @@ describe("CartDrawer", () => {
     await user.click(
       await within(drawer).findByRole("button", { name: "Quitar «Collar Marea» de la cesta" }),
     );
+    await user.click(
+      within(drawer).getByRole("button", { name: "Sí, quitar «Collar Marea» de la cesta" }),
+    );
 
     expect(getCartSnapshot()).toEqual([{ slug: "pendientes-brisa", quantity: 1 }]);
     expect(within(drawer).queryByText("Collar Marea")).not.toBeInTheDocument();
     expect(within(drawer).getByRole("heading", { name: /Cesta/ })).toHaveFocus();
+  });
+
+  it("«Cancelar» deja la pieza y el foco vuelve a «Quitar»", async () => {
+    const user = userEvent.setup();
+    addToCart("collar-marea");
+    renderCart();
+    const drawer = await openCart(user);
+    const remove = await within(drawer).findByRole("button", {
+      name: "Quitar «Collar Marea» de la cesta",
+    });
+
+    await user.click(remove);
+    await user.click(
+      within(drawer).getByRole("button", { name: "Cancelar y dejar «Collar Marea» en la cesta" }),
+    );
+
+    expect(getCartSnapshot()).toEqual([{ slug: "collar-marea", quantity: 1 }]);
+    expect(within(drawer).queryByText("¿Quitar esta pieza de tu cesta?")).not.toBeInTheDocument();
+    expect(
+      within(drawer).getByRole("button", { name: "Quitar «Collar Marea» de la cesta" }),
+    ).toHaveFocus();
+  });
+
+  it("Escape durante la pregunta solo la cancela (la cesta sigue abierta)", async () => {
+    const user = userEvent.setup();
+    addToCart("collar-marea");
+    renderCart();
+    const drawer = await openCart(user);
+
+    await user.click(
+      await within(drawer).findByRole("button", { name: "Quitar «Collar Marea» de la cesta" }),
+    );
+    await user.keyboard("{Escape}");
+
+    expect(drawer).toHaveAttribute("data-open", "true");
+    expect(within(drawer).queryByText("¿Quitar esta pieza de tu cesta?")).not.toBeInTheDocument();
+    expect(getCartSnapshot()).toEqual([{ slug: "collar-marea", quantity: 1 }]);
   });
 
   it("quita las piezas agotadas y avisa", async () => {

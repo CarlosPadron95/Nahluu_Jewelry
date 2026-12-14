@@ -95,7 +95,8 @@
   font-size: 13px;
 }
 
-.remove {
+/* «Quitar» y «Cancelar»: texto subrayado */
+.textButton {
   min-height: 36px;
   padding: 0;
   border: none;
@@ -109,7 +110,7 @@
   cursor: pointer;
 }
 
-.remove:hover {
+.textButton:hover {
   color: var(--color-tinta);
 }
 
@@ -118,4 +119,46 @@
   color: var(--color-dorado);
   font-size: 11px;
   letter-spacing: 0.06em;
+}
+
+/* --- Pregunta antes de quitar --- */
+.confirm {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.question {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* La pregunta recibe el foco sin recuadro (no es un botón) */
+.question:focus {
+  outline: none;
+}
+
+.confirmButtons {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* «SÍ, QUITAR»: pequeño y oscuro, como los botones de la tienda */
+.confirmButton {
+  min-height: 36px;
+  padding: 0 16px;
+  border: 1px solid var(--color-tinta);
+  background-color: var(--color-tinta);
+  color: var(--color-blanco);
+  font-family: var(--fuente-texto);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.confirmButton:hover {
+  background-color: #423832;
 }
