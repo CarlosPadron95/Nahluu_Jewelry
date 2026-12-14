@@ -200,5 +200,13 @@
     "soldOutRemoved": "“{name}” has sold out and we've removed it from your bag.",
     "unavailableRemoved": "A piece is no longer available and we've removed it from your bag.",
     "reduced": "We've adjusted “{name}” to the units we have left."
+  },
+  "cartPage": {
+    "metaTitle": "Bag",
+    "title": "Your bag",
+    "summary": "Summary",
+    "continueShopping": "Continue shopping",
+    "featuredEyebrow": "Handmade in Gran Canaria",
+    "featuredTitle": "Featured pieces"
   }
 }

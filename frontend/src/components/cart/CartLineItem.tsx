@@ -30,16 +30,11 @@ type Props = {
   onChangeQuantity: (quantity: number) => void;
   // Se llama al confirmar «Sí, quitar»
   onRemove: () => void;
-  // Ancho de la foto (para que el navegador pida el tamaño justo)
-  imageSizes?: string;
+  // "large" en la página de la cesta: foto y textos más grandes en PC
+  size?: "small" | "large";
 };
 
-export default function CartLineItem({
-  line,
-  onChangeQuantity,
-  onRemove,
-  imageSizes = "88px",
-}: Props) {
+export default function CartLineItem({ line, onChangeQuantity, onRemove, size = "small" }: Props) {
   const t = useTranslations("cart");
   const locale = useLocale();
   const href = { pathname: "/producto/[slug]", params: { slug: line.slug } } as const;
@@ -77,12 +72,18 @@ export default function CartLineItem({
   }
 
   return (
-    <li className={styles.line}>
+    <li className={styles.line} data-size={size}>
       {/* La foto lleva a la ficha; el tabulador y los lectores de pantalla
           se la saltan porque el nombre es el mismo enlace */}
       <Link href={href} className={styles.photo} tabIndex={-1} aria-hidden="true">
         {line.image && (
-          <Image src={line.image.url} alt="" fill sizes={imageSizes} className={styles.image} />
+          <Image
+            src={line.image.url}
+            alt=""
+            fill
+            sizes={size === "large" ? "(min-width: 900px) 128px, 88px" : "88px"}
+            className={styles.image}
+          />
         )}
       </Link>
 
