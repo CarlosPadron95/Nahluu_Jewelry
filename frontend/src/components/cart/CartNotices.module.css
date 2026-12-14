@@ -1,0 +1,13 @@
+/* Un aviso de la cesta (ver CartNotices.tsx) */
+.notice {
+  margin: 0;
+  padding: 10px 14px;
+  border-left: 2px solid var(--color-dorado);
+  background-color: var(--color-crema);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.notice + .notice {
+  margin-top: 8px;
+}

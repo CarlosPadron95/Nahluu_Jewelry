@@ -5,6 +5,7 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import { notFound } from "next/navigation";
 
 import { CartProvider } from "@/components/cart/cart-context";
+import CartDrawer from "@/components/cart/CartDrawer";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import { siteConfig } from "@/config/site";
@@ -75,6 +76,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             <Header locale={locale} />
             <main id="contenido">{children}</main>
             <Footer locale={locale} />
+            {/* Cesta lateral: la abren la bolsa de la cabecera y los botones de añadir */}
+            <CartDrawer />
           </CartProvider>
         </NextIntlClientProvider>
       </body>

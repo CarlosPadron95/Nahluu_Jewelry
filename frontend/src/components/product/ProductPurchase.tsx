@@ -1,14 +1,15 @@
 "use client";
 
 // Compra en la ficha: cantidad (− 1 +), «Añadir al carrito» y avisos de stock.
+// Al añadir, se abre la cesta lateral con la pieza dentro.
 //
 // En el móvil, además, una barra fija abajo con el precio y «Añadir al carrito»
 // (cómoda para el pulgar). Solo aparece cuando el botón grande no se ve,
 // para no tener dos botones iguales en pantalla a la vez.
 import { useTranslations } from "next-intl";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type MouseEvent } from "react";
 
-import { useAddToCart } from "@/components/cart/cart-context";
+import { useCart } from "@/components/cart/cart-context";
 import { CheckIcon } from "@/components/icons";
 import { MAX_QUANTITY_PER_ITEM } from "@/lib/cart-store";
 
@@ -29,7 +30,7 @@ type Props = {
 export default function ProductPurchase({ slug, name, price, isSoldOut, isLowStock }: Props) {
   const t = useTranslations("productPage");
   const tProduct = useTranslations("product");
-  const addItem = useAddToCart();
+  const { addItem, openCart } = useCart();
 
   const [quantity, setQuantity] = useState(1);
   // Cuántas se acaban de añadir (para el «✓ Añadida» y el aviso). null = nada todavía.
@@ -60,8 +61,10 @@ export default function ProductPurchase({ slug, name, price, isSoldOut, isLowSto
     return () => observer.disconnect();
   }, [isSoldOut]);
 
-  function addToBag() {
+  function addToBag(event: MouseEvent<HTMLButtonElement>) {
     addItem(slug, quantity);
+    // Se abre la cesta lateral; al cerrarla, el foco vuelve a este botón
+    openCart(event.currentTarget);
     setJustAdded(quantity);
     if (timerRef.current) clearTimeout(timerRef.current);
     timerRef.current = setTimeout(() => setJustAdded(null), FEEDBACK_MS);

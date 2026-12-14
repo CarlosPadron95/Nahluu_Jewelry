@@ -77,6 +77,33 @@ export function addToCart(slug: string, quantity = 1): void {
   saveItems(newItems);
 }
 
+/**
+ * Cambia las unidades de una pieza que ya está en la cesta (botones − y + de la cesta).
+ * Con 0 o menos, la pieza se quita. Nunca pasa de MAX_QUANTITY_PER_ITEM.
+ */
+export function setItemQuantity(slug: string, quantity: number): void {
+  if (!Number.isInteger(quantity)) return;
+  if (quantity < 1) {
+    removeFromCart(slug);
+    return;
+  }
+
+  const items = getCartSnapshot();
+  const newQuantity = Math.min(quantity, MAX_QUANTITY_PER_ITEM);
+  const current = items.find((item) => item.slug === slug);
+  // Si la pieza no está o ya tiene esas unidades, no hay nada que guardar
+  if (!current || current.quantity === newQuantity) return;
+
+  saveItems(items.map((item) => (item.slug === slug ? { ...item, quantity: newQuantity } : item)));
+}
+
+/** Quita una pieza de la cesta (con todas sus unidades). */
+export function removeFromCart(slug: string): void {
+  const items = getCartSnapshot();
+  if (!items.some((item) => item.slug === slug)) return;
+  saveItems(items.filter((item) => item.slug !== slug));
+}
+
 /** Vacía la cesta (por ejemplo, después de pagar). */
 export function clearCart(): void {
   saveItems(EMPTY_CART);

@@ -169,5 +169,31 @@
     "title": "Esta página se la ha llevado la marea",
     "text": "No encontramos lo que buscas. Puede que la dirección esté mal escrita o que la pieza ya no esté disponible.",
     "back": "Volver a la portada"
+  },
+  "cart": {
+    "title": "Cesta",
+    "close": "Cerrar la cesta",
+    "empty": "Tu cesta está vacía",
+    "emptyText": "Descubre nuestras joyas hechas a mano en Gran Canaria.",
+    "goToShop": "Ir a la tienda",
+    "loading": "Cargando tu cesta…",
+    "error": "No hemos podido cargar tu cesta. Comprueba tu conexión e inténtalo de nuevo.",
+    "retry": "Reintentar",
+    "subtotal": "Subtotal",
+    "checkoutNote": "Impuestos incluidos. Verás el precio del envío antes de pagar.",
+    "viewCart": "Ver cesta",
+    "remove": "Quitar",
+    "removeNamed": "Quitar «{name}» de la cesta",
+    "quantityLabel": "Unidades de «{name}»",
+    "decrease": "Quitar una unidad de «{name}»",
+    "increase": "Añadir una unidad de «{name}»",
+    "unitPrice": "{quantity} × {price}",
+    "noMoreUnits": "No quedan más unidades",
+    "maxPerItem": "Máximo {max} unidades por pieza",
+    "freeShippingRemaining": "Te faltan <strong>{amount}</strong> para el envío gratis en Europa",
+    "freeShippingReached": "Tienes envío gratis en Europa",
+    "soldOutRemoved": "«{name}» se ha agotado y la hemos quitado de tu cesta.",
+    "unavailableRemoved": "Una pieza ya no está disponible y la hemos quitado de tu cesta.",
+    "reduced": "Hemos ajustado las unidades de «{name}» a las que quedan."
   }
 }

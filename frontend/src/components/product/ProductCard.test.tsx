@@ -153,7 +153,7 @@ describe("ProductCard con la cesta de verdad", () => {
     clearCart();
   });
 
-  it("al añadir, el numerito de la bolsa sube", async () => {
+  it("al añadir, el numerito de la bolsa sube y se abre la cesta lateral", async () => {
     const user = userEvent.setup();
     render(
       <NextIntlClientProvider locale="es" messages={es}>
@@ -169,6 +169,10 @@ describe("ProductCard con la cesta de verdad", () => {
     await user.click(screen.getByRole("button", { name: "Añadir «Collar Marea» a la cesta" }));
 
     expect(screen.getByTestId("cart-badge")).toHaveTextContent("2");
-    expect(screen.getByRole("link", { name: "Cesta, 2 piezas" })).toBeInTheDocument();
+    // Y la cesta lateral se ha abierto
+    expect(screen.getByRole("button", { name: "Cesta, 2 piezas" })).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
   });
 });

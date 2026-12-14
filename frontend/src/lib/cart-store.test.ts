@@ -7,6 +7,8 @@ import {
   clearCart,
   countItems,
   getCartSnapshot,
+  removeFromCart,
+  setItemQuantity,
   subscribeToCart,
 } from "./cart-store";
 
@@ -148,5 +150,54 @@ describe("cart-store", () => {
     expect(getCartSnapshot()).toEqual([]);
     expect(countItems(getCartSnapshot())).toBe(0);
     unsubscribe();
+  });
+
+  describe("cambiar unidades y quitar piezas (botones de la cesta)", () => {
+    beforeEach(() => {
+      addToCart("collar-marea", 2);
+      addToCart("pendientes-brisa");
+    });
+
+    it("cambia las unidades de una pieza y lo guarda", () => {
+      setItemQuantity("collar-marea", 5);
+
+      expect(savedItems()).toEqual([
+        { slug: "collar-marea", quantity: 5 },
+        { slug: "pendientes-brisa", quantity: 1 },
+      ]);
+    });
+
+    it(`no pasa de ${MAX_QUANTITY_PER_ITEM} unidades`, () => {
+      setItemQuantity("collar-marea", 25);
+
+      expect(getCartSnapshot()[0].quantity).toBe(MAX_QUANTITY_PER_ITEM);
+    });
+
+    it("con 0 unidades, la pieza se quita", () => {
+      setItemQuantity("collar-marea", 0);
+
+      expect(getCartSnapshot()).toEqual([{ slug: "pendientes-brisa", quantity: 1 }]);
+    });
+
+    it("no hace nada con cantidades raras ni con piezas que no están", () => {
+      const listener = vi.fn();
+      const unsubscribe = subscribeToCart(listener);
+
+      setItemQuantity("collar-marea", 1.5);
+      setItemQuantity("no-esta", 3);
+      setItemQuantity("collar-marea", 2); // ya tenía 2
+      removeFromCart("no-esta");
+
+      expect(listener).not.toHaveBeenCalled();
+      expect(countItems(getCartSnapshot())).toBe(3);
+      unsubscribe();
+    });
+
+    it("quita una pieza con todas sus unidades", () => {
+      removeFromCart("collar-marea");
+
+      expect(getCartSnapshot()).toEqual([{ slug: "pendientes-brisa", quantity: 1 }]);
+      expect(savedItems()).toEqual([{ slug: "pendientes-brisa", quantity: 1 }]);
+    });
   });
 });
