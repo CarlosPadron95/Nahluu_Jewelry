@@ -6,7 +6,11 @@
   /* Zona de toque cómoda en móvil (40 × 44 px) */
   width: 40px;
   height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
   color: var(--color-tinta);
+  cursor: pointer;
 }
 
 .badge {

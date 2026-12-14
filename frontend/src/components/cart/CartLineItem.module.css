@@ -1,0 +1,121 @@
+/* Una pieza dentro de la cesta (ver CartLineItem.tsx) */
+.line {
+  display: flex;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--color-linea);
+}
+
+/* Foto en proporción 4:5, como en las tarjetas */
+.photo {
+  position: relative;
+  flex-shrink: 0;
+  width: 88px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: var(--color-fondo-foto);
+}
+
+.image {
+  object-fit: cover;
+}
+
+.info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.name {
+  font-size: 14px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.name:hover {
+  color: var(--color-dorado);
+}
+
+.total {
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+.unitPrice {
+  margin: 4px 0 0;
+  color: var(--color-marron);
+  font-size: 12px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+/* − 2 + (más pequeño que el de la ficha) */
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 104px;
+  height: 36px;
+  border: 1px solid var(--color-linea);
+}
+
+.stepButton {
+  width: 36px;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-tinta);
+  font-family: var(--fuente-texto);
+  font-size: 16px;
+  font-weight: 300;
+  cursor: pointer;
+}
+
+.stepButton:disabled {
+  color: var(--color-linea);
+  cursor: not-allowed;
+}
+
+.stepValue {
+  font-size: 13px;
+}
+
+.remove {
+  min-height: 36px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-marron);
+  font-family: var(--fuente-texto);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.remove:hover {
+  color: var(--color-tinta);
+}
+
+.limit {
+  margin: 8px 0 0;
+  color: var(--color-dorado);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}

@@ -1,0 +1,48 @@
+/* Barra del envío gratis (ver FreeShippingBar.tsx) */
+.freeShipping {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.amount {
+  font-weight: 500;
+}
+
+.freeShipping[data-reached="true"] .text {
+  color: var(--color-dorado);
+}
+
+/* Fondo de la barra: una línea fina */
+.track {
+  height: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+  background-color: var(--color-linea);
+}
+
+/* Parte llena: crece de izquierda a derecha */
+.fill {
+  display: block;
+  height: 100%;
+  background-color: var(--color-dorado);
+  transform-origin: left center;
+  transition: transform 0.4s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    transition: none;
+  }
+}

@@ -169,5 +169,31 @@
     "title": "This page was swept away by the tide",
     "text": "We can't find what you're looking for. The address may be mistyped, or the piece may no longer be available.",
     "back": "Back to the home page"
+  },
+  "cart": {
+    "title": "Bag",
+    "close": "Close your bag",
+    "empty": "Your bag is empty",
+    "emptyText": "Discover our jewelry, handmade in Gran Canaria.",
+    "goToShop": "Go to the shop",
+    "loading": "Loading your bag…",
+    "error": "We couldn't load your bag. Check your connection and try again.",
+    "retry": "Try again",
+    "subtotal": "Subtotal",
+    "checkoutNote": "Taxes included. You'll see the shipping price before you pay.",
+    "viewCart": "View bag",
+    "remove": "Remove",
+    "removeNamed": "Remove “{name}” from your bag",
+    "quantityLabel": "Quantity of “{name}”",
+    "decrease": "Remove one “{name}”",
+    "increase": "Add one more “{name}”",
+    "unitPrice": "{quantity} × {price}",
+    "noMoreUnits": "No more units available",
+    "maxPerItem": "Maximum {max} units per piece",
+    "freeShippingRemaining": "You're <strong>{amount}</strong> away from free shipping in Europe",
+    "freeShippingReached": "You've got free shipping in Europe",
+    "soldOutRemoved": "“{name}” has sold out and we've removed it from your bag.",
+    "unavailableRemoved": "A piece is no longer available and we've removed it from your bag.",
+    "reduced": "We've adjusted “{name}” to the units we have left."
   }
 }

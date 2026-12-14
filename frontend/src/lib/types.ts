@@ -54,3 +54,39 @@ export type Page<T> = {
   previous: string | null;
   results: T[];
 };
+
+// --- Cesta comprobada por la API (POST /cart/, ver backend/apps/cart/views.py) ---
+
+// Una pieza que se queda en la cesta
+export type CheckedCartLine = {
+  slug: string;
+  name: string;
+  price_cents: number;
+  image: Photo | null;
+  quantity: number;
+  line_total_cents: number;
+  // true si ya no se pueden añadir más unidades (no dice cuántas quedan)
+  max_reached: boolean;
+  // true si la API ha bajado las unidades que pedía el navegador
+  was_reduced: boolean;
+};
+
+// Una pieza que la API ha quitado de la cesta
+export type RemovedCartLine = {
+  slug: string;
+  // Solo si la pieza sigue publicada (agotada); null si ya no está disponible
+  name: string | null;
+  reason: "sold_out" | "unavailable";
+};
+
+export type CheckedCart = {
+  lines: CheckedCartLine[];
+  removed: RemovedCartLine[];
+  item_count: number;
+  subtotal_cents: number;
+  currency: string;
+  free_shipping: {
+    threshold_cents: number;
+    remaining_cents: number;
+  };
+};

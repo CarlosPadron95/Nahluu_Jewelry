@@ -5,12 +5,12 @@
 // - variant="button": botón con texto «Añadir al carrito» (PC).
 // - variant="icon":   icono de bolsa sobre la foto (móvil y tablet).
 //
-// Al pulsarlo, la pieza entra en la cesta, el numerito de la bolsa sube
-// y durante 2 segundos el botón muestra ✓ «Añadida».
+// Al pulsarlo, la pieza entra en la cesta, el numerito de la bolsa sube,
+// se abre la cesta lateral y durante 2 segundos el botón muestra ✓ «Añadida».
 import { useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 
-import { useAddToCart } from "@/components/cart/cart-context";
+import { useCart } from "@/components/cart/cart-context";
 import { BagIcon, CheckIcon } from "@/components/icons";
 
 // Cuánto tiempo se ve el ✓ después de añadir
@@ -25,7 +25,7 @@ type Props = {
 
 export default function AddToCartButton({ slug, name, variant, className }: Props) {
   const t = useTranslations("product");
-  const addItem = useAddToCart();
+  const { addItem, openCart } = useCart();
   const [justAdded, setJustAdded] = useState(false);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -36,8 +36,10 @@ export default function AddToCartButton({ slug, name, variant, className }: Prop
     };
   }, []);
 
-  function handleClick() {
+  function handleClick(event: MouseEvent<HTMLButtonElement>) {
     addItem(slug);
+    // Al cerrar la cesta, el foco vuelve a este botón
+    openCart(event.currentTarget);
     setJustAdded(true);
     if (timerRef.current) clearTimeout(timerRef.current);
     timerRef.current = setTimeout(() => setJustAdded(false), FEEDBACK_MS);

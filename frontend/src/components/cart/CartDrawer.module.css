@@ -1,0 +1,267 @@
+/* Cesta lateral (ver CartDrawer.tsx) */
+
+.overlay,
+.panel {
+  --duracion-cesta: 0.5s;
+}
+
+/* --- Capa borrosa (igual que la del menú) --- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--duracion-cesta) ease,
+    visibility var(--duracion-cesta);
+}
+
+.overlay[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* --- Panel blanco que entra desde la derecha, de arriba abajo --- */
+.panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 210;
+  display: flex;
+  flex-direction: column;
+  width: min(92vw, 440px);
+  background-color: var(--color-blanco);
+  box-shadow: 0 16px 40px rgba(43, 36, 32, 0.12);
+  transform: translateX(100%);
+  visibility: hidden;
+  transition:
+    transform var(--duracion-cesta) cubic-bezier(0.32, 0.72, 0, 1),
+    visibility var(--duracion-cesta);
+}
+
+.panel[data-open="true"] {
+  transform: translateX(0);
+  visibility: visible;
+  /* Al abrir, visible al instante: si no, el foco no puede pasar a «Cerrar».
+     (Al cerrar sigue visible mientras sale despacio hacia la derecha.) */
+  transition:
+    transform var(--duracion-cesta) cubic-bezier(0.32, 0.72, 0, 1),
+    visibility 0s;
+}
+
+/* --- «CESTA (3)» y ✕ --- */
+.top {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--alto-cabecera);
+  padding: 0 12px 0 24px;
+  border-bottom: 1px solid var(--color-linea);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--fuente-texto);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* El título recibe el foco al quitar una pieza: sin recuadro al hacer clic */
+.title:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.count {
+  color: var(--color-marron);
+}
+
+.closeButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-tinta);
+  cursor: pointer;
+}
+
+/* --- Avisos --- */
+.notices {
+  flex-shrink: 0;
+  padding: 16px 24px 0;
+}
+
+.notices[data-empty="true"] {
+  padding: 0;
+}
+
+/* --- Piezas: si no caben, se hace scroll solo aquí --- */
+.body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px 8px;
+}
+
+.lines {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Mientras se comprueba un cambio, los precios se ven un poco más suaves */
+.lines[aria-busy="true"] {
+  opacity: 0.75;
+  transition: opacity 0.2s;
+}
+
+/* --- Subtotal y «Ver cesta» --- */
+.footer {
+  flex-shrink: 0;
+  padding: 18px 24px calc(20px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--color-linea);
+}
+
+.subtotal {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-size: 15px;
+}
+
+.note {
+  margin: 6px 0 16px;
+  color: var(--color-marron);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.primaryButton,
+.secondaryButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 50px;
+  padding: 0 16px;
+  border: 1px solid var(--color-tinta);
+  font-family: var(--fuente-texto);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.primaryButton {
+  background-color: var(--color-tinta);
+  color: var(--color-blanco);
+}
+
+.primaryButton:hover {
+  background-color: #423832;
+}
+
+.secondaryButton {
+  background-color: transparent;
+  color: var(--color-tinta);
+}
+
+/* --- Cesta vacía o error --- */
+.message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 56px 32px;
+  text-align: center;
+}
+
+.messageTitle {
+  margin: 0 0 10px;
+  font-family: var(--fuente-titulos);
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.messageText {
+  margin: 0 0 28px;
+  color: var(--color-marron);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* --- Pieza gris mientras carga --- */
+.skeletonLine {
+  display: flex;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--color-linea);
+}
+
+.skeletonPhoto,
+.skeletonText span {
+  background: linear-gradient(
+    90deg,
+    var(--color-fondo-foto) 0%,
+    var(--color-crema) 50%,
+    var(--color-fondo-foto) 100%
+  );
+  background-size: 200% 100%;
+  animation: brillo 1.4s ease-in-out infinite;
+}
+
+.skeletonPhoto {
+  flex-shrink: 0;
+  width: 88px;
+  aspect-ratio: 4 / 5;
+}
+
+.skeletonText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skeletonText span {
+  height: 14px;
+}
+
+.skeletonText span:last-child {
+  width: 40%;
+}
+
+@keyframes brillo {
+  0% {
+    background-position: 100% 0;
+  }
+
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .panel,
+  .panel[data-open="true"] {
+    transition: none;
+  }
+
+  .skeletonPhoto,
+  .skeletonText span {
+    animation: none;
+  }
+}

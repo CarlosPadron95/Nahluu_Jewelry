@@ -32,6 +32,25 @@ function mainButton(name: string | RegExp) {
 }
 
 describe("ProductPurchase", () => {
+  it("al añadir, abre la cesta lateral (y el foco volverá al botón al cerrarla)", async () => {
+    const user = userEvent.setup();
+    const openCart = vi.fn();
+    renderWithProviders(
+      <ProductPurchase
+        slug="collar-marea"
+        name="Collar Marea"
+        price="45,50 €"
+        isSoldOut={false}
+        isLowStock={false}
+      />,
+      { cart: { openCart } },
+    );
+
+    await user.click(mainButton("Añadir al carrito"));
+
+    expect(openCart).toHaveBeenCalledWith(mainButton("Añadida"));
+  });
+
   it("empieza con 1 unidad y no deja bajar de 1", () => {
     renderPurchase();
 
