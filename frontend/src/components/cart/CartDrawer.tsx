@@ -55,14 +55,21 @@ export default function CartDrawer() {
     closeButtonRef.current?.focus();
 
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") closeCart();
+      // Escape cierra la cesta, salvo dentro de la pregunta «¿Quitar esta pieza…?»:
+      // ahí solo cancela la pregunta (ver CartLineItem.tsx)
+      if (event.key === "Escape" && !(event.target as HTMLElement).closest("[data-confirm]")) {
+        closeCart();
+      }
       if (event.key === "Tab") keepFocusInside(event, panelRef.current);
     }
 
-    document.addEventListener("keydown", onKeyDown);
+    // true = «fase de captura»: escuchamos la tecla antes que React. Así, cuando llega
+    // un Escape desde la pregunta de «Quitar», la pregunta aún está en la página
+    // y podemos ver que viene de ahí.
+    document.addEventListener("keydown", onKeyDown, true);
     return () => {
       document.body.style.overflow = previousOverflow;
-      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("keydown", onKeyDown, true);
     };
   }, [isOpen, closeCart]);
 
