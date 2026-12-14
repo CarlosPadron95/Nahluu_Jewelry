@@ -15,6 +15,8 @@ urlpatterns = [
     path("api/catalog/", include("apps.catalog.urls")),
     # Cesta: comprueba piezas, cantidades y precios (la cesta vive en el navegador)
     path("api/cart/", include("apps.cart.urls")),
+    # Envíos: países a los que se envía (las zonas se gestionan en el panel)
+    path("api/shipping/", include("apps.shipping.urls")),
 ]
 
 # En local sin Cloudinary, Django sirve las fotos de backend/media/

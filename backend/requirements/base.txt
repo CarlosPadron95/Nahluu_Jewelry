@@ -13,3 +13,5 @@ cloudinary==1.47.0
 django-otp==1.7.5
 segno==1.6.6
 django-axes==9.1.0
+# Lista de países con su nombre en español y en inglés (zonas de envío)
+django-countries==9.1.0

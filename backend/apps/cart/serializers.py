@@ -10,6 +10,7 @@ from django.conf import settings
 from rest_framework import serializers
 
 from apps.catalog.serializers import ProductCardSerializer
+from apps.shipping.destinations import is_valid_destination
 
 
 class CartItemInputSerializer(serializers.Serializer):
@@ -22,13 +23,24 @@ class CartItemInputSerializer(serializers.Serializer):
 
 
 class CartInputSerializer(serializers.Serializer):
-    """Lo que manda la web: {"items": [{"slug": "...", "quantity": 2}, ...]}."""
+    """
+    Lo que manda la web: {"items": [{"slug": "...", "quantity": 2}, ...]}.
+
+    Al pagar manda también el destino del envío ("FR", "ES-CN"...)
+    para saber cuánto cuesta (ver apps/shipping/destinations.py).
+    """
 
     items = CartItemInputSerializer(
         many=True,
         allow_empty=True,
         max_length=settings.CART_MAX_LINES,
     )
+    destination = serializers.CharField(max_length=5, required=False)
+
+    def validate_destination(self, value):
+        if not is_valid_destination(value):
+            raise serializers.ValidationError("Destino de envío desconocido.")
+        return value
 
 
 class CartProductSerializer(ProductCardSerializer):
