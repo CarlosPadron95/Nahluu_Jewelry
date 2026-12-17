@@ -66,6 +66,7 @@ LOCAL_APPS = [
     "apps.catalog",
     "apps.cart",
     "apps.shipping",
+    "apps.orders",
 ]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
@@ -237,6 +238,8 @@ REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_RATES": {
         "anon": env("API_THROTTLE_ANON", default="120/minute"),
         "user": env("API_THROTTLE_USER", default="240/minute"),
+        # Crear un pago: pocas veces por minuto (cada intento reserva stock)
+        "checkout": env("API_THROTTLE_CHECKOUT", default="10/minute"),
     },
 }
 
@@ -259,6 +262,21 @@ CART_MAX_QUANTITY_PER_ITEM = 10
 
 # Máximo de piezas distintas en una cesta (para frenar peticiones enormes)
 CART_MAX_LINES = 50
+
+
+# --- Pagos con Stripe ---
+
+# Clave secreta de Stripe (sk_test_... en local, sk_live_... en producción).
+# Solo en el .env, nunca en el código. Vacía = la tienda no puede cobrar.
+STRIPE_SECRET_KEY = env("STRIPE_SECRET_KEY", default="")
+
+# Dirección de la web (Next.js): Stripe vuelve aquí después de pagar
+FRONTEND_URL = env("FRONTEND_URL", default="http://localhost:3000").rstrip("/")
+
+# Minutos que tiene el cliente para pagar. Mientras tanto, las piezas del pedido
+# quedan reservadas. Stripe pide al menos 30: ponemos 31 por si su reloj y el
+# nuestro no van exactamente iguales.
+CHECKOUT_SESSION_MINUTES = 31
 
 
 # --- Cabeceras de seguridad comunes ---

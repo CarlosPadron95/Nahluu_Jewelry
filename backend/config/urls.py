@@ -17,6 +17,8 @@ urlpatterns = [
     path("api/cart/", include("apps.cart.urls")),
     # Envíos: países a los que se envía (las zonas se gestionan en el panel)
     path("api/shipping/", include("apps.shipping.urls")),
+    # Pedidos y pago con Stripe
+    path("api/checkout/", include("apps.orders.urls")),
 ]
 
 # En local sin Cloudinary, Django sirve las fotos de backend/media/
