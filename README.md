@@ -20,7 +20,7 @@ Tienda online de **Nahluu Jewelry**: joyas hechas a mano en Gran Canaria en plat
 ```
 nahluu/
 ├── backend/            # API y panel de administración (Django)
-│   ├── apps/           # Aplicaciones de la tienda: core (común), catalog (catálogo), cart (cesta) y shipping (envíos)
+│   ├── apps/           # Aplicaciones de la tienda: core (común), catalog (catálogo), cart (cesta), shipping (envíos) y orders (pedidos)
 │   ├── config/         # Configuración: settings por entorno, rutas
 │   └── requirements/   # Librerías de Python (base, dev, prod)
 ├── frontend/           # Web de la tienda (Next.js)
@@ -67,6 +67,8 @@ python -c "import secrets; print(secrets.token_urlsafe(50))"
 ```
 
 Opcional: para que las fotos se guarden en Cloudinary también en local, rellena `CLOUDINARY_URL` (Cloudinary → Settings → API Keys). Si la dejas vacía, se guardan en `backend/media/`.
+
+Para probar los pagos, rellena `STRIPE_SECRET_KEY` con la clave **secreta del entorno de prueba** de Stripe, la que empieza por `sk_test_` (Stripe → Desarrolladores → Claves de API). Si la dejas vacía, la web no puede crear pagos.
 
 Después:
 
@@ -178,6 +180,19 @@ Las **zonas de envío** se crean y se cambian en el panel (*Envíos → Zonas de
 
 Para probar en local, `python manage.py crear_zonas_de_prueba` crea cuatro zonas **de prueba** con precios inventados (1, 2, 3 y 4 €). Todas se llaman «PRUEBA · ...» y el comando solo funciona con `DJANGO_DEBUG=true`, así que no llegan a producción. Allí las zonas se crean a mano en el panel con los precios de verdad.
 
+## Pedidos y pagos
+
+El pago se hace con **Stripe Checkout integrado en la web** (`ui_mode: embedded_page`): el formulario de pago de Stripe aparece dentro de nuestra página y los datos de la tarjeta van directos a Stripe, sin pasar por nuestro servidor.
+
+1. `POST /api/checkout/` recibe la cesta, el email, el nombre, el teléfono (opcional), la dirección y el destino. Comprueba que la cesta no ha cambiado, que se envía a ese destino y que el código postal es de la parte de España elegida.
+2. Crea el **pedido** con una «foto» de la compra (nombre y precio de cada pieza, envío, totales y dirección) y **reserva las piezas**: baja el stock bloqueando las filas de los productos, así dos clientes no pueden llevarse la misma última unidad.
+3. Crea la sesión de pago en Stripe con los importes del pedido (nunca los del navegador) y devuelve su `client_secret`. Si Stripe falla, no queda ni pedido ni reserva.
+4. Al terminar, Stripe vuelve a `/es/pedido?session_id=...`. `GET /api/checkout/status/` pregunta a Stripe cómo ha ido: si se pagó, el pedido pasa a **pagado**; si se acabó el tiempo (31 minutos), pasa a **caducado** y las piezas vuelven a la tienda.
+
+- Los pedidos se ven en el panel (*Pedidos*), pero no se pueden crear, cambiar ni borrar a mano.
+- Cada intento de pago reserva piezas, así que hay un límite de 10 intentos por minuto.
+- En los tests nunca se llama a Stripe: se usa un cliente de mentira (`apps/orders/tests/conftest.py`).
+
 ## Flujo de trabajo
 
 La rama `main` está protegida: no admite `push` directo ni `force push`, y solo acepta cambios que hayan pasado la CI.
@@ -209,7 +224,7 @@ La rama `main` está protegida: no admite `push` directo ni `force push`, y solo
   - **Verificación en dos pasos obligatoria** para todos, también para el superusuario: contraseña más código de la app del móvil, con códigos de emergencia de un solo uso.
   - **Bloqueo de 30 minutos tras 5 intentos fallidos** (django-axes), contado por usuario e IP real de la conexión, sin fiarse de cabeceras que se pueden falsificar.
   - Contraseñas de al menos 12 caracteres y sesiones que caducan a las 8 horas.
-- **Mínimo privilegio:** el grupo «Equipo de la tienda» gestiona el catálogo y las zonas de envío, pero no puede tocar usuarios, permisos ni la seguridad. Sus permisos se definen en el código (`apps/core/groups.py`) y se aplican en cada `migrate`.
+- **Mínimo privilegio:** el grupo «Equipo de la tienda» gestiona el catálogo y las zonas de envío y ve los pedidos, pero no puede tocar usuarios, permisos ni la seguridad. Sus permisos se definen en el código (`apps/core/groups.py`) y se aplican en cada `migrate`.
 - Ninguna clave se guarda en el código: todo va en archivos `.env` (ignorados por Git) y en el panel de Render.
 - Los tests nunca se conectan a servicios externos: Cloudinary se sustituye por un falso que apunta lo que recibe.
 - Antes de cada commit, **gitleaks** comprueba que no se sube ninguna clave por error, y GitHub Actions lo vuelve a comprobar en todo el historial.
