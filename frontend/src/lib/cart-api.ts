@@ -17,11 +17,14 @@ const TIMEOUT_MS = 8000;
  * Devuelve null si la API falla, tarda demasiado o la petición se cancela.
  *
  * signal: para cancelar la petición si la cesta cambia mientras esperamos.
+ * destination: en la página de pago, a dónde se envía ("FR", "ES-CN"...),
+ *              para que la API calcule también el envío y el total.
  */
 export async function checkCart(
   items: CartItem[],
   locale: string,
   signal?: AbortSignal,
+  destination?: string,
 ): Promise<CheckedCart | null> {
   const url = buildApiUrl("/cart/", locale);
 
@@ -35,7 +38,7 @@ export async function checkCart(
     const response = await fetch(url, {
       method: "POST",
       headers: { Accept: "application/json", "Content-Type": "application/json" },
-      body: JSON.stringify({ items }),
+      body: JSON.stringify(destination ? { items, destination } : { items }),
       signal: controller.signal,
     });
     if (!response.ok) {

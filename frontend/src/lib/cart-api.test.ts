@@ -24,6 +24,19 @@ describe("checkCart", () => {
     expect(JSON.parse(options.body)).toEqual({ items: [{ slug: "collar-marea", quantity: 2 }] });
   });
 
+  it("con destino, lo manda también (para calcular el envío y el total)", async () => {
+    const fetchMock = vi.fn().mockResolvedValue(Response.json({ lines: [] }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    await checkCart([{ slug: "collar-marea", quantity: 1 }], "es", undefined, "ES-CN");
+
+    const [, options] = fetchMock.mock.calls[0];
+    expect(JSON.parse(options.body)).toEqual({
+      items: [{ slug: "collar-marea", quantity: 1 }],
+      destination: "ES-CN",
+    });
+  });
+
   it("si la API responde con error, devuelve null", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("", { status: 500 })));

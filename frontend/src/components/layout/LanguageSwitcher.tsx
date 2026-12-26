@@ -7,8 +7,13 @@
 // variables (/colecciones/oceano, /producto/collar-marea...) eso solo se sabe en cada
 // visita, así que va dentro de <Suspense>: mientras tanto, un instante, se ven los
 // mismos «ES · EN» pero llevando a la portada de cada idioma.
+//
+// También conserva lo que va detrás de «?» (?q=collar en el buscador,
+// ?session_id=... en la confirmación del pedido). Eso solo lo sabe el navegador,
+// así que va en otro <Suspense> por dentro: hasta entonces, el enlace ya lleva a la
+// misma página, solo que sin el «?».
 import { useLocale, useTranslations } from "next-intl";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 
 import { Link, usePathname } from "@/i18n/navigation";
@@ -26,6 +31,7 @@ type Props = {
 type Target = {
   pathname: string;
   params?: Record<string, string | string[] | undefined>;
+  query?: Record<string, string>;
 };
 
 export default function LanguageSwitcher(props: Props) {
@@ -42,8 +48,21 @@ function CurrentPageSwitcher(props: Props) {
   const pathname = usePathname();
   // ...y sus partes variables, por ejemplo { slug: "collar-marea" }
   const params = useParams();
+  const target = { pathname, params };
 
-  return <SwitcherList {...props} target={{ pathname, params }} />;
+  return (
+    <Suspense fallback={<SwitcherList {...props} target={target} />}>
+      <SwitcherWithQuery {...props} target={target} />
+    </Suspense>
+  );
+}
+
+/** Lo mismo, pero con lo que va detrás de «?» en la dirección. */
+function SwitcherWithQuery({ target, ...props }: Props & { target: Target }) {
+  const searchParams = useSearchParams();
+  const query = Object.fromEntries(searchParams.entries());
+
+  return <SwitcherList {...props} target={{ ...target, query }} />;
 }
 
 /** La lista «ES · EN» en sí. */

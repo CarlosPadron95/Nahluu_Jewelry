@@ -77,6 +77,28 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* El pie oscuro siempre llega hasta abajo del todo: si la página es más corta
+   que la pantalla, el contenido (main) crece y empuja el pie hasta el final */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* navegadores antiguos */
+  min-height: 100dvh;
+}
+
+body > main {
+  flex-grow: 1;
+}
+
+/* En el móvil, la ficha de producto tiene una barra fija abajo con «Añadir al
+   carrito»: sitio al final de la página para que no tape el pie.
+   La marca data-barra-compra la pone la ficha (ProductPurchase.tsx) */
+@media (max-width: 899px) {
+  body[data-barra-compra] {
+    padding-bottom: 72px;
+  }
+}
+
 h1,
 h2,
 h3 {

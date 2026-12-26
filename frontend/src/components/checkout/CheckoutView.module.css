@@ -1,0 +1,202 @@
+/* Página de pago (ver CheckoutView.tsx) */
+.page {
+  max-width: 1136px;
+  margin: 0 auto;
+  padding: 32px var(--margen-lateral) 64px;
+}
+
+.title {
+  margin: 0 0 24px;
+  font-family: var(--fuente-titulos);
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+/* El título recibe el foco al pasar al pago: sin recuadro al hacer clic */
+.title:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Móvil: primero el resumen (lo que se paga) y luego el formulario */
+.layout {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 32px;
+}
+
+.main {
+  min-width: 0;
+}
+
+.notices:not([data-empty="true"]) {
+  margin-bottom: 20px;
+}
+
+/* --- Aviso de un problema al preparar el pago --- */
+.problem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+  padding: 12px 14px;
+  border-left: 2px solid #a33a2a;
+  background-color: var(--color-blanco);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.problem p {
+  margin: 0;
+}
+
+.problemLink {
+  font-size: 13px;
+  text-underline-offset: 3px;
+}
+
+/* --- Paso 2: pago --- */
+.paymentStep {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.stepTitle {
+  margin: 0;
+  font-family: var(--fuente-texto);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* «Envío a: Ana Pérez · Calle Triana 1 · ...   Cambiar» */
+.shipTo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-linea);
+  border-radius: 3px;
+  background-color: var(--color-blanco);
+}
+
+.shipToLabel {
+  margin: 0 0 4px;
+  color: var(--color-marron);
+  font-size: 12px;
+}
+
+.shipToText {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.changeButton {
+  flex-shrink: 0;
+  min-height: 36px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-tinta);
+  font-family: var(--fuente-texto);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.secureNote {
+  margin: 0;
+  color: var(--color-marron);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* --- Cesta vacía, error y carga --- */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.emptyText {
+  margin: 0;
+  color: var(--color-marron);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 28px;
+  border: 1px solid var(--color-tinta);
+  background-color: var(--color-tinta);
+  color: var(--color-blanco);
+  font-family: var(--fuente-texto);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.loading {
+  height: 480px;
+  background: linear-gradient(
+    90deg,
+    var(--color-fondo-foto) 0%,
+    var(--color-crema) 50%,
+    var(--color-fondo-foto) 100%
+  );
+  background-size: 200% 100%;
+  animation: brillo 1.4s ease-in-out infinite;
+}
+
+@keyframes brillo {
+  0% {
+    background-position: 100% 0;
+  }
+
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading {
+    animation: none;
+  }
+}
+
+/* --- PC: formulario a la izquierda y resumen a la derecha, quieto al bajar --- */
+@media (min-width: 900px) {
+  .page {
+    padding: 56px 18px 96px;
+  }
+
+  .title {
+    margin-bottom: 40px;
+    font-size: 44px;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 56px;
+    align-items: start;
+  }
+
+  .side {
+    position: sticky;
+    top: calc(var(--alto-cabecera) + 24px);
+  }
+}

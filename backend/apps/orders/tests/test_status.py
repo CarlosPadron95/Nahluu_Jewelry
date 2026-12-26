@@ -15,6 +15,7 @@ from .conftest import stripe_session
 
 CHECKOUT_URL = reverse("orders:checkout")
 STATUS_URL = reverse("orders:status")
+CANCEL_URL = reverse("orders:cancel")
 
 
 @pytest.fixture
@@ -118,6 +119,55 @@ def test_si_stripe_no_responde(client, fake_stripe, order):
     )
 
     assert status_of(client).status_code == 502
+
+
+# --- Cancelar (el cliente vuelve atrás para cambiar sus datos) ---
+
+
+def cancel(client, session_id="cs_test_123"):
+    return client.post(CANCEL_URL, {"session_id": session_id}, content_type="application/json")
+
+
+def test_cancelar_cierra_el_pago_y_devuelve_las_piezas(client, fake_stripe, order):
+    fake_stripe.v1.checkout.sessions.retrieve.return_value = stripe_session("expired")
+
+    response = cancel(client)
+
+    assert response.status_code == 200
+    assert response.json() == {"order_status": "expired"}
+    fake_stripe.v1.checkout.sessions.expire.assert_called_once_with("cs_test_123")
+    assert stock() == 3
+
+
+def test_cancelar_un_pedido_ya_pagado_no_lo_toca(client, fake_stripe, order):
+    mark_paid(order)
+
+    response = cancel(client)
+
+    assert response.json() == {"order_status": "paid"}
+    assert not fake_stripe.v1.checkout.sessions.expire.called
+    assert stock() == 1
+
+
+def test_si_justo_se_acaba_de_pagar_se_marca_como_pagado(client, fake_stripe, order):
+    # Stripe no deja cerrar una sesión ya pagada: el pedido se pone al día
+    fake_stripe.v1.checkout.sessions.expire.side_effect = stripe.InvalidRequestError(
+        "La sesión no está abierta", param=None
+    )
+    fake_stripe.v1.checkout.sessions.retrieve.return_value = stripe_session("complete", "paid")
+
+    response = cancel(client)
+
+    assert response.json() == {"order_status": "paid"}
+    assert stock() == 1
+
+
+def test_cancelar_una_sesion_que_no_es_nuestra(client, fake_stripe, order):
+    assert cancel(client, "cs_test_otra").status_code == 404
+
+
+def test_cancelar_sin_session_id_valido(client, fake_stripe, order):
+    assert cancel(client, "nada").status_code == 400
 
 
 # --- Estados del pedido y stock ---

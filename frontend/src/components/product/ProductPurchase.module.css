@@ -132,13 +132,6 @@
   letter-spacing: 0.2em;
 }
 
-/* En el móvil, sitio al final de la página para que la barra no tape el pie */
-@media (max-width: 899px) {
-  :global(body):has(.bar) {
-    padding-bottom: 72px;
-  }
-}
-
 /* En PC no hay barra fija */
 @media (min-width: 900px) {
   .bar {

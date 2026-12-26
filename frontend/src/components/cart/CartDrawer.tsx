@@ -15,7 +15,8 @@
 //   ...
 //   Subtotal                         136,50 €
 //   Impuestos incluidos. Verás el precio del envío antes de pagar.
-//   [            VER CESTA            ]
+//   [         FINALIZAR COMPRA         ]
+//   [            VER CESTA             ]
 //
 // Accesibilidad (igual que el menú):
 // - Al abrirse, el foco va a «Cerrar»; al cerrarse, vuelve al botón que la abrió.
@@ -186,9 +187,14 @@ export default function CartDrawer() {
                 <span>{formatPrice(view.subtotalCents, locale)}</span>
               </p>
               <p className={styles.note}>{t("checkoutNote")}</p>
-              <Link href="/cesta" className={styles.primaryButton}>
-                {t("viewCart")}
-              </Link>
+              <div className={styles.buttons}>
+                <Link href="/pagar" className={styles.primaryButton}>
+                  {t("checkout")}
+                </Link>
+                <Link href="/cesta" className={styles.secondaryButton}>
+                  {t("viewCart")}
+                </Link>
+              </div>
             </div>
           </>
         )}

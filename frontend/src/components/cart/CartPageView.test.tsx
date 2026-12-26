@@ -67,6 +67,10 @@ describe("CartPageView (página de la cesta)", () => {
     const summary = screen.getByRole("region", { name: "Resumen" });
     expect(summary).toHaveTextContent("Subtotal85,50 €");
     expect(summary).toHaveTextContent("Tienes envío gratis en Europa");
+    expect(within(summary).getByRole("link", { name: "Finalizar compra" })).toHaveAttribute(
+      "href",
+      "/pagar",
+    );
     expect(within(summary).getByRole("link", { name: "Seguir comprando" })).toHaveAttribute(
       "href",
       "/tienda",

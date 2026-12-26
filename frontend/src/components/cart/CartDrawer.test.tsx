@@ -77,6 +77,10 @@ describe("CartDrawer", () => {
     expect(within(drawer).getByText("2 × 20 €")).toBeInTheDocument();
     expect(within(drawer).getByText("85,50 €")).toBeInTheDocument(); // subtotal
     expect(within(drawer).getByText("Tienes envío gratis en Europa")).toBeInTheDocument();
+    expect(within(drawer).getByRole("link", { name: "Finalizar compra" })).toHaveAttribute(
+      "href",
+      "/pagar",
+    );
     expect(within(drawer).getByRole("link", { name: "Ver cesta" })).toHaveAttribute(
       "href",
       "/cesta",
@@ -294,6 +298,17 @@ describe("CartDrawer", () => {
     const drawer = await openCart(user);
 
     await user.click(await within(drawer).findByRole("link", { name: "Ver cesta" }));
+
+    expect(drawer).toHaveAttribute("data-open", "false");
+  });
+
+  it("pulsar «Finalizar compra» la cierra", async () => {
+    const user = userEvent.setup();
+    addToCart("collar-marea");
+    renderCart();
+    const drawer = await openCart(user);
+
+    await user.click(await within(drawer).findByRole("link", { name: "Finalizar compra" }));
 
     expect(drawer).toHaveAttribute("data-open", "false");
   });
