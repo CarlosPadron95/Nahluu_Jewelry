@@ -53,6 +53,6 @@ class CheckoutSerializer(serializers.Serializer):
 
 
 class CheckoutStatusQuerySerializer(serializers.Serializer):
-    """?session_id=cs_... en la página a la que vuelve Stripe."""
+    """El id de una sesión de pago de Stripe (cs_...): en ?session_id= o en el cuerpo."""
 
     session_id = serializers.RegexField(r"^cs_[A-Za-z0-9_]{1,250}$")

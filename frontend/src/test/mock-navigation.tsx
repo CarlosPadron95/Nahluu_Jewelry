@@ -18,9 +18,12 @@ type LinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars -- scroll y prefetch se quitan a propósito
 export function Link({ href, locale, scroll, prefetch, children, ...rest }: LinkProps) {
-  const path = hrefToString(href);
+  // "/tienda?sort=price" → ruta "/tienda" y lo de detrás de «?» "sort=price"
+  const [path, query] = hrefToString(href).split("?");
+  // Con idioma, como next-intl: "/en", "/en/tienda"...
+  const localized = locale ? `/${locale}${path === "/" ? "" : path}` : path;
   return (
-    <a href={locale ? `/${locale}${path === "/" ? "" : path}` : path} {...rest}>
+    <a href={query ? `${localized}?${query}` : localized} {...rest}>
       {children}
     </a>
   );

@@ -25,6 +25,8 @@ export const routing = defineRouting({
     "/producto/[slug]": { es: "/producto/[slug]", en: "/product/[slug]" },
     "/buscar": { es: "/buscar", en: "/search" },
     "/cesta": { es: "/cesta", en: "/bag" },
+    "/pagar": { es: "/pagar", en: "/checkout" },
+    "/pedido": { es: "/pedido", en: "/order" },
     "/nuestra-historia": { es: "/nuestra-historia", en: "/our-story" },
     "/cuidados": { es: "/cuidados", en: "/jewelry-care" },
     "/envios": { es: "/envios", en: "/shipping" },

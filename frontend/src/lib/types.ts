@@ -89,4 +89,39 @@ export type CheckedCart = {
     threshold_cents: number;
     remaining_cents: number;
   };
+  // Solo si se pregunta con un destino (en la página de pago); si no, null
+  shipping?: ShippingQuote | null;
+  total_cents?: number | null;
+};
+
+// --- Envíos y pago (ver backend/apps/shipping y backend/apps/orders) ---
+
+// Un destino de envío: un país ("FR") o una parte de España ("ES-CN")
+export type Destination = { code: string; name: string };
+
+// Lo que cuesta enviar la cesta a un destino
+export type ShippingQuote =
+  | { destination: string; available: false }
+  | {
+      destination: string;
+      available: true;
+      price_cents: number;
+      is_free: boolean;
+      free_from_cents: number | null;
+      delivery_estimate: string;
+      // true: avisar de que puede haber impuestos o aranceles al recibir
+      customs_notice: boolean;
+    };
+
+// Cómo ha ido el pago (página a la que vuelve Stripe)
+export type CheckoutStatus = {
+  // complete: terminado · open: sin terminar · expired: se acabó el tiempo
+  status: "complete" | "open" | "expired";
+  order: {
+    number: string;
+    status: "pending_payment" | "paid" | "expired";
+    email: string;
+    total_cents: number;
+    currency: string;
+  };
 };

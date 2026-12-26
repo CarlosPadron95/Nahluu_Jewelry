@@ -1,0 +1,76 @@
+/* Página después de pagar (ver OrderConfirmation.tsx) */
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  max-width: 640px;
+  min-height: 50vh;
+  margin: 0 auto;
+  padding: 64px var(--margen-lateral) 96px;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.text {
+  margin: 0;
+  color: var(--color-marron);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.text strong {
+  color: var(--color-tinta);
+  font-weight: 500;
+}
+
+/* El número de pedido, grande y fácil de copiar */
+.orderNumber {
+  margin: 4px 0;
+  padding: 10px 20px;
+  border: 1px solid var(--color-linea);
+  border-radius: 3px;
+  background-color: var(--color-blanco);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  user-select: all;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  margin-top: 12px;
+  padding: 0 28px;
+  border: 1px solid var(--color-tinta);
+  background-color: var(--color-tinta);
+  color: var(--color-blanco);
+  font-family: var(--fuente-texto);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: #423832;
+}
+
+@media (min-width: 900px) {
+  .page {
+    padding-top: 96px;
+  }
+
+  .title {
+    font-size: 46px;
+  }
+}

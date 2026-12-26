@@ -9,4 +9,5 @@ app_name = "orders"
 urlpatterns = [
     path("", views.CheckoutView.as_view(), name="checkout"),
     path("status/", views.CheckoutStatusView.as_view(), name="status"),
+    path("cancel/", views.CheckoutCancelView.as_view(), name="cancel"),
 ]

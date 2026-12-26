@@ -1,0 +1,14 @@
+/* Formulario de pago de Stripe (ver StripePayment.tsx) */
+.stripe {
+  /* Mientras Stripe carga, un hueco para que la página no salte */
+  min-height: 420px;
+}
+
+.error {
+  margin: 0;
+  padding: 12px 14px;
+  border-left: 2px solid #a33a2a;
+  background-color: var(--color-blanco);
+  font-size: 14px;
+  line-height: 1.45;
+}

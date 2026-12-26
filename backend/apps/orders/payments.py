@@ -160,3 +160,23 @@ def sync_order_with_session(session_id: str):
 
     order.refresh_from_db()
     return order, session
+
+
+def cancel_checkout_session(session_id: str) -> Order:
+    """
+    El cliente vuelve atrás para cambiar sus datos: se cierra la sesión de pago
+    en Stripe y el pedido caduca, así sus piezas vuelven a la tienda al momento
+    (y no se quedan reservadas 31 minutos).
+
+    Si la sesión ya estaba pagada o caducada, no se cambia nada: solo se pone el
+    pedido al día. Lanza Order.DoesNotExist si no es una sesión nuestra.
+    """
+    order = Order.objects.get(stripe_checkout_session_id=session_id)
+    if order.status == Order.Status.PENDING_PAYMENT:
+        try:
+            get_stripe_client().v1.checkout.sessions.expire(session_id)
+        except stripe.InvalidRequestError:
+            # La sesión ya no estaba abierta (pagada o caducada): lo vemos abajo
+            pass
+        order, _session = sync_order_with_session(session_id)
+    return order

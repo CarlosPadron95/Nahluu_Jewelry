@@ -1,0 +1,118 @@
+/* Resumen del pedido en la página de pago (ver CheckoutSummary.tsx) */
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px;
+  background-color: var(--color-blanco);
+}
+
+/* Mientras se comprueba un cambio, los importes se ven un poco más suaves */
+.summary[aria-busy="true"] .totals {
+  opacity: 0.7;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--fuente-texto);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.photo {
+  position: relative;
+  flex-shrink: 0;
+  width: 56px;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: var(--color-fondo-foto);
+}
+
+.image {
+  object-fit: cover;
+}
+
+.info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.name {
+  font-size: 14px;
+}
+
+.quantity {
+  color: var(--color-marron);
+  font-size: 12px;
+}
+
+.price {
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+.totals {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 4px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-linea);
+  transition: opacity 0.2s;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.row dt,
+.row dd {
+  margin: 0;
+}
+
+.total {
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-linea);
+  font-size: 17px;
+}
+
+.note {
+  margin: 0;
+  color: var(--color-marron);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+/* Aviso de aduanas: se distingue con la línea dorada de los avisos de la cesta */
+.customs {
+  margin: 0;
+  padding: 10px 12px;
+  border-left: 2px solid var(--color-dorado);
+  background-color: var(--color-crema);
+  font-size: 12px;
+  line-height: 1.45;
+}

@@ -135,6 +135,30 @@ describe("ProductPurchase", () => {
     expect(screen.queryByRole("region")).not.toBeInTheDocument();
   });
 
+  it("mientras la ficha está en pantalla, deja sitio a la barra fija (y al salir lo quita)", () => {
+    const { unmount } = renderWithProviders(
+      <ProductPurchase
+        slug="collar-marea"
+        name="Collar Marea"
+        price="45,50 €"
+        isSoldOut={false}
+        isLowStock={false}
+      />,
+    );
+
+    expect(document.body).toHaveAttribute("data-barra-compra");
+
+    // Al salir de la ficha (o cuando Next.js la esconde) la marca desaparece
+    unmount();
+    expect(document.body).not.toHaveAttribute("data-barra-compra");
+  });
+
+  it("agotada: sin barra fija, no hace falta dejarle sitio", () => {
+    renderPurchase({ isSoldOut: true });
+
+    expect(document.body).not.toHaveAttribute("data-barra-compra");
+  });
+
   it("la barra fija del móvil enseña el precio y también añade", async () => {
     const user = userEvent.setup();
     const addItem = renderPurchase();

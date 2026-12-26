@@ -10,6 +10,7 @@
 //   [foto] Pendientes Brisa    20 €   │  ▓▓▓▓▓▓▓▓▓▓▓▓░░
 //          [ − 1 + ]  Quitar          │  Subtotal              111 €
 //                                     │  Impuestos incluidos…
+//                                     │  [ FINALIZAR COMPRA ]
 //                                     │  [ SEGUIR COMPRANDO ]
 //
 // En el móvil, el resumen va debajo de las piezas.
@@ -127,6 +128,9 @@ export default function CartPageView({ featured }: Props) {
               <span>{formatPrice(view.subtotalCents, locale)}</span>
             </p>
             <p className={styles.note}>{t("checkoutNote")}</p>
+            <Link href="/pagar" className={styles.primaryButton}>
+              {t("checkout")}
+            </Link>
             <Link href="/tienda" className={styles.secondaryButton}>
               {tPage("continueShopping")}
             </Link>

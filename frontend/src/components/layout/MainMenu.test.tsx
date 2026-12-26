@@ -8,7 +8,10 @@ import MainMenu from "./MainMenu";
 import type { NavData } from "./nav-data";
 
 vi.mock("@/i18n/navigation", () => import("@/test/mock-navigation"));
-vi.mock("next/navigation", () => ({ useParams: () => ({}) }));
+vi.mock("next/navigation", () => ({
+  useParams: () => ({}),
+  useSearchParams: () => new URLSearchParams(),
+}));
 
 const navData: NavData = {
   categories: [

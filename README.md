@@ -99,6 +99,7 @@ npm run dev
 ```
 
 - Web: <http://localhost:3000> (lleva a `/es` o a `/en`)
+- Para probar el pago, pon en `.env.local` la **clave publicable** de Stripe del entorno de prueba (`NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_...`). La clave secreta (`sk_...`) va solo en `backend\.env`.
 - `npm ci` instala exactamente las versiones de `package-lock.json`. Usa `npm install` solo para añadir librerías nuevas.
 
 ### 4. Comprobaciones antes de cada commit (una sola vez)
@@ -121,7 +122,7 @@ Desde el panel de administración se gestionan las **categorías** (la tienda ab
 
 ## Web de la tienda
 
-- **Dos idiomas con direcciones traducidas.** Las rutas son `/es/...` y `/en/...`, con su versión en cada idioma: `/es/tienda` ↔ `/en/shop`. Quien entra en `/` va al idioma de su navegador. El selector **ES · EN** lleva a la misma página en el otro idioma.
+- **Dos idiomas con direcciones traducidas.** Las rutas son `/es/...` y `/en/...`, con su versión en cada idioma: `/es/tienda` ↔ `/en/shop`. Quien entra en `/` va al idioma de su navegador. El selector **ES · EN** lleva a la misma página en el otro idioma, con lo que vaya detrás de «?» (la búsqueda, el pedido recién pagado...).
 - **Sin cookies por defecto:** el idioma va en la dirección, no en una cookie.
 - **Textos** en `src/messages/es.json` y `en.json`. Un test comprueba que los dos tienen las mismas claves.
 - **Cabecera y menú al estilo de las grandes joyerías:** cabecera blanca con «☰ Menú», el logo en el centro y lupa, cesta e idioma a la derecha. El menú entra desde la izquierda, deja la página borrosa detrás y despliega Tienda y Colecciones con + / −.
@@ -131,8 +132,10 @@ Desde el panel de administración se gestionan las **categorías** (la tienda ab
 - **Buscador** (inspirado en Embrell): la lupa abre un panel blanco que tapa la cabecera, con la caja «Buscar en Nahluu», una ✕ y tres tarjetas (Ver todo, Collares, Pendientes) cuyas fotos salen solas del catálogo; la página de detrás se ve borrosa. Se cierra con la ✕, pulsando fuera o con Escape. Al pulsar Enter lleva a `/es/buscar?q=...`, con la misma rejilla, filtros y «Ver más piezas» de la Tienda. Busca en español y en inglés, sin importar acentos ni mayúsculas. Las páginas de resultados no aparecen en Google.
 - **Tarjetas de producto:** etiqueta «Nuevo», «Últimas unidades» o «Agotado»; en PC, segunda foto al pasar el ratón y botón «Añadir al carrito»; en móvil, icono de bolsa sobre la foto.
 - **Cesta guardada en el navegador** (`localStorage`): solo guarda qué piezas y cuántas, nunca precios. El numerito de la bolsa se actualiza al momento, también en otras pestañas.
-- **Cesta lateral:** se abre al pulsar la bolsa y al añadir una pieza, y entra desde la derecha con la página borrosa detrás. Lleva las piezas con su foto, − / +, «Quitar» (pregunta antes, por si se pulsa sin querer), el subtotal, la barra del envío gratis desde 50 € (Europa) y «Ver cesta». Nombres, fotos y precios los pide a la API de la cesta. Si una pieza se ha agotado o quedan menos unidades, la quita o la ajusta y avisa. Las unidades cambian al momento y, si se pulsa + varias veces seguidas, se manda una sola petición.
-- **Página de la cesta** (`/es/cesta`, `/en/bag`): las piezas con − / + y «Quitar», y al lado un resumen con el subtotal y la barra del envío gratis. Mientras la página arranca se ve una cesta gris, para no enseñar «Tu cesta está vacía» antes de leer la cesta guardada. Vacía, invita a ir a la tienda y enseña 4 piezas destacadas (las mismas que elige Andrea para la portada). No sale en Google.
+- **Cesta lateral:** se abre al pulsar la bolsa y al añadir una pieza, y entra desde la derecha con la página borrosa detrás. Lleva las piezas con su foto, − / +, «Quitar» (pregunta antes, por si se pulsa sin querer), el subtotal, la barra del envío gratis desde 50 € (Europa), «Finalizar compra» y «Ver cesta». Nombres, fotos y precios los pide a la API de la cesta. Si una pieza se ha agotado o quedan menos unidades, la quita o la ajusta y avisa. Las unidades cambian al momento y, si se pulsa + varias veces seguidas, se manda una sola petición.
+- **Página de la cesta** (`/es/cesta`, `/en/bag`): las piezas con − / + y «Quitar», y al lado un resumen con el subtotal, la barra del envío gratis y «Finalizar compra». Mientras la página arranca se ve una cesta gris, para no enseñar «Tu cesta está vacía» antes de leer la cesta guardada. Vacía, invita a ir a la tienda y enseña 4 piezas destacadas (las mismas que elige Andrea para la portada). No sale en Google.
+- **Página de pago** (`/es/pagar`, `/en/checkout`): a la izquierda, el email y la dirección de envío; a la derecha (arriba en móvil), el resumen del pedido. Al elegir el país, el resumen calcula el envío, el total y el plazo de entrega, y avisa si puede haber aduana. En España, si el código postal es de Canarias, Baleares, Ceuta o Melilla, el destino se cambia solo y lo dice. Los campos se comprueban antes de enviar (y otra vez en Django); los que fallan se marcan y el foco va al primero. «Continuar al pago» crea el pedido y abre el formulario de Stripe en la misma página, con «Cambiar» para volver a los datos (el pago a medias se cierra y las piezas vuelven a la tienda). No sale en Google.
+- **Confirmación** (`/es/pedido`, `/en/order`): la página a la que vuelve Stripe. Si se pagó, da las gracias, enseña el número de pedido y vacía la cesta; si el pago no se terminó, deja volver a intentarlo; si se acabó el tiempo, lleva a la cesta. No sale en Google.
 - **Favicon:** la N de Cormorant Garamond (la letra del logo) en un cuadrado blanco: `app/icon.svg` y `app/favicon.ico` para la pestaña, `app/apple-icon.png` para el iPhone y `app/manifest.ts` con `public/icons/` para Android.
 - **Si la API falla, la web no se rompe:** el menú sale sin categorías ni colecciones, la portada y la tienda muestran un aviso en lugar de las piezas, y todo se recupera solo en unos minutos.
 - **Fotos de Cloudinary** pedidas a su tamaño justo y en el mejor formato para cada navegador (`src/lib/image-loader.ts`).
@@ -188,6 +191,7 @@ El pago se hace con **Stripe Checkout integrado en la web** (`ui_mode: embedded_
 2. Crea el **pedido** con una «foto» de la compra (nombre y precio de cada pieza, envío, totales y dirección) y **reserva las piezas**: baja el stock bloqueando las filas de los productos, así dos clientes no pueden llevarse la misma última unidad.
 3. Crea la sesión de pago en Stripe con los importes del pedido (nunca los del navegador) y devuelve su `client_secret`. Si Stripe falla, no queda ni pedido ni reserva.
 4. Al terminar, Stripe vuelve a `/es/pedido?session_id=...`. `GET /api/checkout/status/` pregunta a Stripe cómo ha ido: si se pagó, el pedido pasa a **pagado**; si se acabó el tiempo (31 minutos), pasa a **caducado** y las piezas vuelven a la tienda.
+5. Si el cliente pulsa «Cambiar» para corregir sus datos, `POST /api/checkout/cancel/` cierra la sesión en Stripe y el pedido caduca al momento, así sus piezas no se quedan reservadas. Un pedido ya pagado no se toca.
 
 - Los pedidos se ven en el panel (*Pedidos*), pero no se pueden crear, cambiar ni borrar a mano.
 - Cada intento de pago reserva piezas, así que hay un límite de 10 intentos por minuto.

@@ -33,13 +33,17 @@ export type CheckedCartState =
   // Ya hay datos (updating: se está comprobando un cambio)
   | { status: "ready"; checked: CheckedCart; updating: boolean };
 
-/** active: true mientras se ve la cesta (cesta lateral abierta o página de la cesta). */
-export function useCheckedCart(active: boolean) {
+/**
+ * active: true mientras se ve la cesta (cesta lateral, página de la cesta o de pago).
+ * destination: en la página de pago, a dónde se envía; así la API calcula el envío.
+ */
+export function useCheckedCart(active: boolean, destination?: string) {
   const { items, setQuantity, removeItem } = useCart();
   const locale = useLocale();
 
   // Texto que identifica la cesta actual: cambia con cualquier pieza o unidad
-  const itemsKey = JSON.stringify(items);
+  // (el destino también cuenta: con otro destino, cambia el envío)
+  const itemsKey = JSON.stringify({ items, destination });
 
   // Última respuesta: para qué cesta era y qué dijo (checked null = error)
   const [answer, setAnswer] = useState<{ key: string; checked: CheckedCart | null } | null>(null);
@@ -68,7 +72,7 @@ export function useCheckedCart(active: boolean) {
 
     let cancelled = false;
     const controller = new AbortController();
-    const key = JSON.stringify(items);
+    const key = JSON.stringify({ items, destination });
 
     // Si hay una pieza que la API aún no conoce (recién añadida), se pregunta ya;
     // si solo cambian unidades, se espera un momento
@@ -78,7 +82,7 @@ export function useCheckedCart(active: boolean) {
 
     const timer = setTimeout(
       async () => {
-        const checked = await checkCart(items, locale, controller.signal);
+        const checked = await checkCart(items, locale, controller.signal, destination);
         if (cancelled) return;
 
         setAnswer({ key, checked });
@@ -113,7 +117,7 @@ export function useCheckedCart(active: boolean) {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [active, items, locale, attempt, setQuantity, removeItem]);
+  }, [active, items, destination, locale, attempt, setQuantity, removeItem]);
 
   let state: CheckedCartState;
   if (items.length === 0) {

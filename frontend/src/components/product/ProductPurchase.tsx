@@ -49,6 +49,16 @@ export default function ProductPurchase({ slug, name, price, isSoldOut, isLowSto
     };
   }, []);
 
+  // Mientras esta ficha está en pantalla, una marca en <body> para dejar sitio a la
+  // barra fija al final de la página (ver globals.css). Al salir de la ficha se
+  // quita: Next.js guarda la ficha escondida para volver rápido, pero React
+  // limpia sus efectos al esconderla, así que la marca no se queda puesta.
+  useEffect(() => {
+    if (isSoldOut) return;
+    document.body.setAttribute("data-barra-compra", "");
+    return () => document.body.removeAttribute("data-barra-compra");
+  }, [isSoldOut]);
+
   // La barra fija aparece cuando el botón grande no está en pantalla
   useEffect(() => {
     const button = mainButtonRef.current;

@@ -146,6 +146,13 @@
   line-height: 1.45;
 }
 
+/* «Finalizar compra» y «Ver cesta», uno debajo del otro */
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .primaryButton,
 .secondaryButton {
   display: flex;
